@@ -18,6 +18,12 @@ const socialRedirects = {
   "/yt": urls.youtube,
 };
 
+// Pages that moved to another host, not meant to exist here. Written to
+// _redirects only (no Astro route), as 301 because the move is permanent.
+const movedPages = {
+  "/blog/inyeccion-correo": "https://blog.sergiomarquez.dev/post/inyeccion-prompt-correos/",
+};
+
 // Cloudflare Pages answers these with a real 302 before any asset is served,
 // so a shared short link costs one hop instead of 308 + meta refresh page.
 // Generated from the same map: the URLs still live only in the JSON. The
@@ -27,10 +33,13 @@ const cloudflareRedirects = {
   name: "cloudflare-redirects",
   hooks: {
     "astro:build:done": async ({ dir }) => {
-      const lines = Object.entries(socialRedirects).flatMap(([from, to]) => [
-        `${from} ${to} 302`,
-        `${from}/ ${to} 302`,
-      ]);
+      // Moved pages first: Cloudflare applies the first matching rule.
+      const rules = (map, status) =>
+        Object.entries(map).flatMap(([from, to]) => [
+          `${from} ${to} ${status}`,
+          `${from}/ ${to} ${status}`,
+        ]);
+      const lines = [...rules(movedPages, 301), ...rules(socialRedirects, 302)];
       await writeFile(new URL("_redirects", dir), `${lines.join("\n")}\n`);
     },
   },
