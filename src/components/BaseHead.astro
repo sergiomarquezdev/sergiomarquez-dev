@@ -6,15 +6,9 @@ interface Props {
 	title: string;
 	description: string;
 	noindex?: boolean;
-	// `| undefined`: Layout forwards its own optional props as is (exactOptionalPropertyTypes)
-	/** Off for pages that exist in one language only: hreflang would point to the homes */
-	alternates?: boolean | undefined;
-	/** JSON-LD for the page; defaults to the ProfilePage of the card */
-	structuredData?: Record<string, unknown> | undefined;
-	ogType?: "website" | "article" | undefined;
 }
 
-const { title, description, noindex = false, alternates = true, ogType = "website" } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const cv = getCv(locale);
 // `site` is set in astro.config.mjs, so every absolute URL resolves against it
@@ -37,6 +31,7 @@ const person = {
 		cv.basics.urls.youtube,
 		cv.basics.urls.tiktok,
 		cv.basics.urls.instagram,
+		cv.basics.urls.blog,
 	].filter(Boolean),
 	worksFor: currentRole && {
 		"@type": "Organization",
@@ -45,7 +40,7 @@ const person = {
 	knowsAbout: t(locale, "structured.knowsAbout").split(","),
 };
 
-const structuredData = Astro.props.structuredData ?? {
+const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "ProfilePage",
 	url: canonicalURL.href,
@@ -75,15 +70,9 @@ const structuredData = Astro.props.structuredData ?? {
 	!noindex && (
 		<Fragment>
 			<link rel='canonical' href={canonicalURL} />
-			{
-				alternates && (
-					<Fragment>
-						<link rel='alternate' hreflang='es' href={new URL(homePath("es"), Astro.site)} />
-						<link rel='alternate' hreflang='en' href={new URL(homePath("en"), Astro.site)} />
-						<link rel='alternate' hreflang='x-default' href={new URL(homePath("es"), Astro.site)} />
-					</Fragment>
-				)
-			}
+			<link rel='alternate' hreflang='es' href={new URL(homePath("es"), Astro.site)} />
+			<link rel='alternate' hreflang='en' href={new URL(homePath("en"), Astro.site)} />
+			<link rel='alternate' hreflang='x-default' href={new URL(homePath("es"), Astro.site)} />
 		</Fragment>
 	)
 }
@@ -91,7 +80,7 @@ const structuredData = Astro.props.structuredData ?? {
 <title>{title}</title>
 
 <!-- Open Graph / Facebook -->
-<meta property='og:type' content={ogType} />
+<meta property='og:type' content='website' />
 {!noindex && <meta property='og:url' content={canonicalURL} />}
 <meta property='og:title' content={title} />
 <meta property='og:description' content={description} />
@@ -101,7 +90,7 @@ const structuredData = Astro.props.structuredData ?? {
 <meta property='og:image:height' content='630' />
 <meta property='og:image:alt' content={t(locale, "og.imageAlt")} />
 <meta property='og:locale' content={t(locale, "og.locale")} />
-{alternates && <meta property='og:locale:alternate' content={t(otherLocale(locale), "og.locale")} />}
+<meta property='og:locale:alternate' content={t(otherLocale(locale), "og.locale")} />
 <meta property='og:site_name' content='Sergio Márquez' />
 
 <!-- Twitter -->
