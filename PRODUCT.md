@@ -20,7 +20,7 @@ web
 
 ## Positioning
 
-Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha construido. El blog se investiga, escribe, ilustra y publica solo cada día; la serie de vídeos cortos sale de un pipeline propio. En su trabajo diseña y opera asistentes multi-agente con RAG, validación documental multimodal y plataformas de datos sobre Google Cloud, y programa a diario con agentes desde 2024. Un portfolio vecino puede listar las mismas tecnologías; no puede enlazar a máquinas propias que publican a diario.
+Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha construido. El blog se investiga, escribe, ilustra y publica solo; la serie de vídeos cortos sale de un pipeline propio. En su trabajo diseña y opera asistentes multi-agente con RAG, validación documental multimodal y plataformas de datos sobre Google Cloud, y programa a diario con agentes desde 2024. Un portfolio vecino puede listar las mismas tecnologías; no puede enlazar a máquinas propias que publican solas.
 
 ## Operating Context
 
