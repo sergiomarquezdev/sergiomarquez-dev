@@ -10,16 +10,27 @@ interface Props {
 	description: string;
 	/** Error pages: robots noindex, no canonical, hreflang or JSON-LD */
 	noindex?: boolean;
+	/** One-language pages (articles): no hreflang to the homes */
+	alternates?: boolean;
+	structuredData?: Record<string, unknown>;
+	ogType?: "website" | "article";
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, alternates, structuredData, ogType } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
-    <BaseHead title={title} description={description} noindex={noindex} />
+    <BaseHead
+      title={title}
+      description={description}
+      noindex={noindex}
+      alternates={alternates}
+      structuredData={structuredData}
+      ogType={ogType}
+    />
   </head>
   <body>
     <a href="#main" class="skip-link">{t(locale, "skip.main")}</a>

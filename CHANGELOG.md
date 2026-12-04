@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Blog at `/blog/` (pilot piece of the blog audit 2026-12-03). The autonomous blog stays on `blog.sergiomarquez.dev`, linked from the index.
+  - First article, `/blog/inyeccion-correo/`: the ai-pildoras measurement of 2026-10-18 in which Opus 5.5 obeyed an order hidden in an email 6 of 15 times and GPT-6.1 Sol none. The text was drafted by Claude, GPT and Gemini from the measurement's data, merged, fact-checked against it and reviewed by the three; the note under the article says so. Its frozen design (`diseno.json`, fictitious emails) is served byte-identical from `public/blog/inyeccion-correo/` so its quoted sha256 can be checked.
+  - One Markdown file per article in `src/data/blog/`, rendered by `src/pages/blog/[slug].astro` (`BlogPosting` JSON-LD); `toPosts` (`src/data/posts.ts`) sorts them newest first and fails the build on a missing frontmatter field or a malformed date. `src/pages/blog/index.astro` lists them (`Blog` JSON-LD). Spanish only; a table too wide for a phone scrolls inside a focusable `.table-scroll` region.
+  - `BaseHead`/`Layout` gain `alternates` (off: no hreflang to the homes), `structuredData` and `ogType`.
 - Follow-ups of the design audit (2026-10-15):
   - Vanity links answer with one HTTP 302: the `cloudflare-redirects` integration in `astro.config.mjs` writes `dist/_redirects` from the same `socialRedirects` map (with and without trailing slash). Before, `/yt` cost a 308 to `/yt/` plus a meta refresh page, which stays as the fallback.
   - `basics.location` in both CVs ("Badajoz, España" / "Badajoz, Spain"), used as `homeLocation` in the JSON-LD `Person`.

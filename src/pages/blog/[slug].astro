@@ -1,0 +1,191 @@
+---
+// One page per Markdown article in src/data/blog/ (adding an article is adding
+// a file there). The text and its metadata live in the Markdown; the page adds
+// layout, JSON-LD and the authorship note. Spanish only: no hreflang to the homes.
+import type { GetStaticPaths } from "astro";
+import { getCv } from "../../data/cv";
+import { type Post, type PostModule, toPosts } from "../../data/posts";
+import Layout from "../../layouts/Layout.astro";
+
+export const getStaticPaths = (() =>
+	toPosts(import.meta.glob<PostModule>("../../data/blog/*.md", { eager: true })).map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}))) satisfies GetStaticPaths;
+
+interface Props {
+	post: Post;
+}
+
+const { frontmatter, Content } = Astro.props.post;
+const { basics } = getCv("es");
+const url = new URL(Astro.url.pathname, Astro.site);
+
+const article = {
+	"@context": "https://schema.org",
+	"@type": "BlogPosting",
+	headline: frontmatter.title,
+	description: frontmatter.description,
+	datePublished: frontmatter.published,
+	inLanguage: "es",
+	url: url.href,
+	mainEntityOfPage: url.href,
+	isPartOf: { "@type": "Blog", url: new URL("/blog/", Astro.site).href },
+	author: { "@type": "Person", name: basics.name, url: basics.urls.site },
+	publisher: { "@type": "Person", name: basics.name, url: basics.urls.site },
+};
+---
+
+<Layout
+  title={`${frontmatter.title} · ${basics.name}`}
+  description={frontmatter.description}
+  alternates={false}
+  ogType="article"
+  structuredData={article}
+>
+  <article class="article container">
+    <div class="article__body">
+      <Content />
+    </div>
+    <footer class="article__note meta">
+      <p>{frontmatter.authorship}</p>
+      <p>
+        Medido el <time datetime={frontmatter.measured}>{frontmatter.measuredLabel}</time>. Publicado el
+        <time datetime={frontmatter.published}>{frontmatter.publishedLabel}</time>.
+      </p>
+      <p><a href="/blog/">Volver al blog</a></p>
+    </footer>
+  </article>
+</Layout>
+
+<style>
+  .article {
+    padding-top: var(--s-6);
+    padding-bottom: var(--section);
+  }
+
+  .article__body,
+  .article__note {
+    max-width: var(--measure);
+  }
+
+  .article__body :global(h1) {
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+    letter-spacing: var(--track-display);
+    color: var(--teal);
+  }
+
+  /* The lead: the paragraph right under the title */
+  .article__body :global(h1 + p) {
+    margin-top: var(--s-3);
+    font-size: var(--step-1);
+    line-height: var(--lh-lede);
+  }
+
+  .article__body :global(h2) {
+    margin-top: var(--s-6);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: var(--lh-tight);
+    letter-spacing: var(--track-head);
+  }
+
+  .article__body :global(h3) {
+    margin-top: var(--s-4);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: var(--lh-tight);
+  }
+
+  .article__body :global(:is(p, ul, ol, table, pre, blockquote)) {
+    margin-top: var(--s-2);
+  }
+
+  .article__body :global(:is(h2, h3) + :is(p, ul, ol, table, pre, blockquote)) {
+    margin-top: var(--s-2);
+  }
+
+  .article__body :global(:is(ul, ol)) {
+    padding-left: var(--s-3);
+  }
+
+  .article__body :global(ul) {
+    list-style: square;
+  }
+
+  .article__body :global(li + li) {
+    margin-top: var(--s-1);
+  }
+
+  .article__body :global(code) {
+    font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    overflow-wrap: anywhere;
+  }
+
+  .article__body :global(pre) {
+    padding: var(--s-2);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  .article__body :global(pre code) {
+    overflow-wrap: normal;
+  }
+
+  .article__body :global(blockquote) {
+    padding-left: var(--s-2);
+    border-left: 2px solid var(--teal);
+    color: var(--ink-2);
+  }
+
+  /* Results table: rules only, numbers aligned */
+  .article__body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .article__body :global(:is(th, td)) {
+    padding: var(--s-1) var(--s-1) var(--s-1) 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .article__body :global(th) {
+    font-weight: 600;
+    border-bottom-color: var(--ink);
+  }
+
+  .article__body :global(tr:last-child td) {
+    border-bottom-color: var(--ink);
+  }
+
+  /* A table too wide for a phone goes inside <div class="table-scroll" role="region"
+     aria-label="…" tabindex="0"> in the Markdown: it scrolls inside the column and the
+     keyboard can reach it (axe scrollable-region-focusable), while the table keeps its
+     table semantics, which display: block on the table itself would drop. */
+  .article__body :global(.table-scroll) {
+    margin-top: var(--s-2);
+    overflow-x: auto;
+  }
+
+  .article__body :global(.table-scroll > table) {
+    margin-top: 0;
+  }
+
+  .article__note {
+    margin-top: var(--s-6);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .article__note p + p {
+    margin-top: var(--s-1);
+  }
+</style>

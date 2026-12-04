@@ -7,7 +7,6 @@ import cv from "./public/cv.es.json" with { type: "json" };
 // meta-refresh page per entry, and the sitemap skips redirects.
 const { urls } = cv.basics;
 const socialRedirects = {
-  "/blog": urls.blog,
   "/github": urls.github,
   "/linkedin": urls.linkedin,
   "/tiktok": urls.tiktok,
