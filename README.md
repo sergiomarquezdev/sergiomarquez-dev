@@ -84,7 +84,7 @@ sergiomarquez-dev/
 │   └── robots.txt
 ├── src/
 │   ├── components/
-│   │   ├── BaseHead.astro       # Meta tags, preloads, manifest, hreflang, JSON-LD (noindex mode for 404)
+│   │   ├── BaseHead.astro       # Meta tags, preloads, manifest, hreflang, JSON-LD (noindex mode for 404; per-page JSON-LD and no hreflang for articles)
 │   │   ├── EmailLink.astro      # mailto link with a break opportunity after "@"
 │   │   ├── HomePage.astro       # Section composition
 │   │   ├── LanguageSwitcher.astro # Plain link to the other locale
@@ -94,6 +94,7 @@ sergiomarquez-dev/
 │   │   └── sections/            # Intro (front of the card), About, Projects, Experience
 │   ├── data/
 │   │   ├── cv.ts                # Typed loader + locale cache for cv JSON, pure view helpers
+│   │   ├── experimentos/        # Experiment write-ups in Markdown (Spanish only)
 │   │   └── __tests__/           # Unit tests (cv data and helpers)
 │   ├── i18n/
 │   │   ├── index.ts             # Locale config, translation dict, helpers
@@ -103,6 +104,7 @@ sergiomarquez-dev/
 │   ├── pages/
 │   │   ├── index.astro          # Home page (ES, default locale)
 │   │   ├── en/index.astro       # Home page (EN)
+│   │   ├── experimentos/        # One page per experiment write-up (Article JSON-LD, no hreflang)
 │   │   └── 404.astro            # Static bilingual 404 (noindex)
 │   └── styles/
 │       ├── global.css           # Tokens, @font-face, base type, links, focus, section grid, print

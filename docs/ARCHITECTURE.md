@@ -93,6 +93,12 @@ There is no locale detection script. Every visitor (and every crawler) gets the 
 - `hreflang="en"` pointing to `/en/`
 - `hreflang="x-default"` pointing to `/` (Spanish as fallback)
 
+Pages that exist in one language only (the experiment write-ups under `/experimentos/`) pass `alternates={false}` to `Layout`: no hreflang and no `og:locale:alternate`, because the other home is not a translation of the article.
+
+## Experiment write-ups
+
+`src/pages/experimentos/<slug>.astro` renders one Markdown file from `src/data/experimentos/<slug>.md` (`Content` and `frontmatter`, no content collection). The Markdown holds the article; its frontmatter holds `title`, `description`, `published`, `measured`, their display labels and the `authorship` note shown under the article. The page adds an `Article` JSON-LD (passed to `BaseHead` through `structuredData`) and `og:type` `article`. Spanish only. A table too wide for a phone goes inside `<div class="table-scroll" role="region" aria-label="…" tabindex="0">` in the Markdown, so it scrolls inside the column and the keyboard can reach it; the table itself keeps `display: table` and its semantics. This is the one exception to "data first" (PRODUCT.md): long-form text does not fit the CV JSON, and it is still data kept out of the components. The texts are written by AI models from the experiment's own data (ai-pildoras); the authorship note says so.
+
 ## Design System
 
 ### Tokens (single source of truth)

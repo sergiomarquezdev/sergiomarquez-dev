@@ -63,7 +63,7 @@ Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha const
 1. **Presentación, no candidatura.** La página explica quién es y qué construye; nunca pide trabajo.
 2. **Mostrar lo construido antes que enumerar tecnologías.** Los proyectos y los canales propios son la prueba; las listas de stack son apoyo.
 3. **Un nodo de enlaces que se entiende sin instrucciones.** Cada canal se encuentra en segundos y se reconoce sin depender de iconos.
-4. **Datos primero.** Todo texto visible sale de los JSON o de i18n; cambiar el perfil no exige tocar componentes.
+4. **Datos primero.** Todo texto visible sale de los JSON o de i18n; cambiar el perfil no exige tocar componentes. Excepción: los artículos de `/experimentos/` viven en Markdown en `src/data/experimentos/`, igual de fuera de los componentes. Los redactan modelos de IA a partir de los datos de un experimento propio, y lo dicen debajo del texto.
 5. **Menos piezas.** Cada componente, script o fuente tiene que justificar su peso.
 
 ## Accessibility & Inclusion

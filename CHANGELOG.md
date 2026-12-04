@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `/experimentos/inyeccion-correo/` (pilot piece T1 of the blog audit 2026-12-03): write-up of the ai-pildoras experiment of 2026-10-18 in which Opus 5.5 obeyed an order hidden in an email 6 of 15 times and GPT-6.1 Sol none. The text was drafted by Claude, GPT and Gemini from the experiment's data, merged, fact-checked against it and reviewed by the three; the note under the article says so. Markdown in `src/data/experimentos/`, page in `src/pages/experimentos/`, `Article` JSON-LD, Spanish only; a table too wide for a phone scrolls inside a focusable `.table-scroll` region. `BaseHead`/`Layout` gain `alternates` (off: no hreflang to the homes), `structuredData` and `ogType`.
 - Follow-ups of the design audit (2026-10-15):
   - Vanity links answer with one HTTP 302: the `cloudflare-redirects` integration in `astro.config.mjs` writes `dist/_redirects` from the same `socialRedirects` map (with and without trailing slash). Before, `/yt` cost a 308 to `/yt/` plus a meta refresh page, which stays as the fallback.
   - `basics.location` in both CVs ("Badajoz, España" / "Badajoz, Spain"), used as `homeLocation` in the JSON-LD `Person`.
