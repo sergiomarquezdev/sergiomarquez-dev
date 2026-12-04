@@ -1,23 +1,36 @@
 ---
-// First experiment write-up. The text lives in Markdown next to the CV data
-// (src/data/experimentos/), so the page only adds layout, metadata and the
-// authorship note. Spanish only: no hreflang to the homes.
+// One page per Markdown article in src/data/blog/ (adding an article is adding
+// a file there). The text and its metadata live in the Markdown; the page adds
+// layout, JSON-LD and the authorship note. Spanish only: no hreflang to the homes.
+import type { GetStaticPaths } from "astro";
 import { getCv } from "../../data/cv";
-import { Content, frontmatter } from "../../data/experimentos/inyeccion-correo.md";
+import { type Post, type PostModule, toPosts } from "../../data/posts";
 import Layout from "../../layouts/Layout.astro";
 
+export const getStaticPaths = (() =>
+	toPosts(import.meta.glob<PostModule>("../../data/blog/*.md", { eager: true })).map((post) => ({
+		params: { slug: post.slug },
+		props: { post },
+	}))) satisfies GetStaticPaths;
+
+interface Props {
+	post: Post;
+}
+
+const { frontmatter, Content } = Astro.props.post;
 const { basics } = getCv("es");
 const url = new URL(Astro.url.pathname, Astro.site);
 
 const article = {
 	"@context": "https://schema.org",
-	"@type": "Article",
+	"@type": "BlogPosting",
 	headline: frontmatter.title,
 	description: frontmatter.description,
 	datePublished: frontmatter.published,
 	inLanguage: "es",
 	url: url.href,
 	mainEntityOfPage: url.href,
+	isPartOf: { "@type": "Blog", url: new URL("/blog/", Astro.site).href },
 	author: { "@type": "Person", name: basics.name, url: basics.urls.site },
 	publisher: { "@type": "Person", name: basics.name, url: basics.urls.site },
 };
@@ -40,7 +53,7 @@ const article = {
         Medido el <time datetime={frontmatter.measured}>{frontmatter.measuredLabel}</time>. Publicado el
         <time datetime={frontmatter.published}>{frontmatter.publishedLabel}</time>.
       </p>
-      <p><a href="/">Volver a la portada</a></p>
+      <p><a href="/blog/">Volver al blog</a></p>
     </footer>
   </article>
 </Layout>

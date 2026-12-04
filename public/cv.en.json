@@ -12,7 +12,7 @@
       "youtube": "https://www.youtube.com/@sergio_marquezp",
       "tiktok": "https://www.tiktok.com/@sergio_marquezp",
       "instagram": "https://www.instagram.com/sergiomarquezp_/",
-      "blog": "https://blog.sergiomarquez.dev"
+      "blog": "https://sergiomarquez.dev/blog/"
     },
     "summary": "At VITALY I design and run LLM systems on Google Cloud, from multi-agent assistants with RAG and voice to document validation and data pipelines. I come from backend engineering and treat every model-backed system as one more service: designed, evaluated against data and operated with observability. I have coded with agents every day since 2024.",
     "headline": "I build AI agents and systems that make it to production."
@@ -263,8 +263,8 @@
     "channels": [
       {
         "platform": "blog",
-        "handle": "blog.sergiomarquez.dev",
-        "description": "Technical articles generated with AI"
+        "handle": "sergiomarquez.dev/blog",
+        "description": "Articles in Spanish built on my own measurements"
       },
       {
         "platform": "linkedin",
