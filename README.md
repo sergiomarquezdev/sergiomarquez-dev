@@ -76,6 +76,7 @@ sergiomarquez-dev/
 │   ├── cv.en.json               # Portfolio data (English)
 │   ├── fonts/                   # Space Grotesk + Instrument Serif (latin woff2, versioned names)
 │   ├── favicon.ico / favicon.svg
+│   ├── experimentos/<slug>/     # Frozen design of each experiment, byte-identical, so its sha256 can be checked
 │   ├── apple-touch-icon.png     # 180x180 iOS icon
 │   ├── icon-192.{png,svg} / icon-512.png  # PWA icons
 │   ├── manifest.webmanifest     # PWA manifest
