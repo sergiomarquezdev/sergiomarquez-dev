@@ -89,7 +89,7 @@
     {
       "name": "One dAIly Blog",
       "group": "publishing",
-      "headline": "Blog autónomo: un pipeline con IA investiga, escribe, ilustra y publica un artículo técnico cada día, sin revisión manual.",
+      "headline": "Blog autónomo: un pipeline con IA investiga, escribe, ilustra y publica artículos técnicos con las reglas editoriales que diseñé.",
       "stack": [
         "Claude",
         "Codex",
@@ -264,7 +264,7 @@
       {
         "platform": "blog",
         "handle": "blog.sergiomarquez.dev",
-        "description": "Un artículo técnico al día, generado con IA"
+        "description": "Artículos técnicos generados con IA"
       },
       {
         "platform": "linkedin",
