@@ -8,10 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Blog at `/blog/` (pilot piece of the blog audit 2026-12-03). The autonomous blog stays on `blog.sergiomarquez.dev`, linked from the index.
-  - First article, `/blog/inyeccion-correo/`: the ai-pildoras measurement of 2026-10-18 in which Opus 5.5 obeyed an order hidden in an email 6 of 15 times and GPT-6.1 Sol none. The text was drafted by Claude, GPT and Gemini from the measurement's data, merged, fact-checked against it and reviewed by the three; the note under the article says so. Its frozen design (`diseno.json`, fictitious emails) is served byte-identical from `public/blog/inyeccion-correo/` so its quoted sha256 can be checked.
-  - One Markdown file per article in `src/data/blog/`, rendered by `src/pages/blog/[slug].astro` (`BlogPosting` JSON-LD); `toPosts` (`src/data/posts.ts`) sorts them newest first and fails the build on a missing frontmatter field or a malformed date. `src/pages/blog/index.astro` lists them (`Blog` JSON-LD). Spanish only; a table too wide for a phone scrolls inside a focusable `.table-scroll` region.
-  - `BaseHead`/`Layout` gain `alternates` (off: no hreflang to the homes), `structuredData` and `ogType`.
 - Follow-ups of the design audit (2026-10-15):
   - Vanity links answer with one HTTP 302: the `cloudflare-redirects` integration in `astro.config.mjs` writes `dist/_redirects` from the same `socialRedirects` map (with and without trailing slash). Before, `/yt` cost a 308 to `/yt/` plus a meta refresh page, which stays as the fallback.
   - `basics.location` in both CVs ("Badajoz, España" / "Badajoz, Spain"), used as `homeLocation` in the JSON-LD `Person`.
@@ -20,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Blog (2026-12-04): the blog is the automatic one at `blog.sergiomarquez.dev`, so the portfolio blog is undone (revert of the `/blog/` pages, posts loader and article). `/blog` and `basics.urls.blog` point to the subdomain again, and the email prompt-injection article, which moved there, answers `/blog/inyeccion-correo` (with and without trailing slash) with a 301 to `https://blog.sergiomarquez.dev/post/inyeccion-prompt-correos/`: the `cloudflare-redirects` integration writes these `movedPages` rules in `dist/_redirects` before the 302 vanity links. The One dAIly Blog project and the Blog channel in `public/cv.es.json`, `public/cv.en.json`, `PRODUCT.md` and `.impeccable/design.json` now describe it as an automated weekly blog written and reviewed by AI (supersedes the no-cadence wording below, since the blog now commits to one article a week).
 - One dAIly Blog copy (blog audit 2026-12-03, Q1): the project headline and the blog channel no longer promise a daily article or say "sin revisión manual" / "no manual review" (`public/cv.es.json`, `public/cv.en.json`, `PRODUCT.md`). The blog publishes without a fixed cadence and its public copy does not announce the pause.
 - Dependencies (2026-11-29): `@biomejs/biome` 2.6.8 → 2.6.9, `lint-staged` 17.6.2 → 17.6.3, `vitest` 5.1.1 → 5.1.2. `typescript` stays on 6.0.3 (`@astrojs/check` 0.9.12 still declares `typescript ^5 || ^6`).
 - Dependencies (2026-11-23): `astro` 7.4.12 → 7.4.13, `@astrojs/sitemap` 3.7.5 → 3.7.6, `lint-staged` 17.6.1 → 17.6.2; pnpm 12.21.0 → 12.23.0 (`packageManager`). `typescript` stays on 6.0.3 (`@astrojs/check` 0.9.12 still declares `typescript ^5 || ^6`).

@@ -12,7 +12,7 @@
       "youtube": "https://www.youtube.com/@sergio_marquezp",
       "tiktok": "https://www.tiktok.com/@sergio_marquezp",
       "instagram": "https://www.instagram.com/sergiomarquezp_/",
-      "blog": "https://sergiomarquez.dev/blog/"
+      "blog": "https://blog.sergiomarquez.dev"
     },
     "summary": "At VITALY I design and run LLM systems on Google Cloud, from multi-agent assistants with RAG and voice to document validation and data pipelines. I come from backend engineering and treat every model-backed system as one more service: designed, evaluated against data and operated with observability. I have coded with agents every day since 2024.",
     "headline": "I build AI agents and systems that make it to production."
@@ -89,7 +89,7 @@
     {
       "name": "One dAIly Blog",
       "group": "publishing",
-      "headline": "Autonomous blog: an AI pipeline researches, writes, illustrates and publishes technical articles under the editorial rules I designed.",
+      "headline": "Automated blog: every week an AI model picks the topic, researches it and writes the article, a second model from another provider reviews it, and the pipeline illustrates and publishes it, under the editorial rules I designed.",
       "stack": [
         "Claude",
         "Codex",
@@ -263,8 +263,8 @@
     "channels": [
       {
         "platform": "blog",
-        "handle": "sergiomarquez.dev/blog",
-        "description": "Articles in Spanish built on my own measurements"
+        "handle": "blog.sergiomarquez.dev",
+        "description": "One technical article a week, written and reviewed by AI"
       },
       {
         "platform": "linkedin",

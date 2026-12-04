@@ -38,7 +38,7 @@ All tokens (inks, type steps, 8px spacing module, motion) are CSS custom propert
 - **Bilingual 404**: one static `404.html` (Cloudflare serves it for any path) with the message in Spanish and English, `noindex`, no canonical, hreflang or JSON-LD.
 - **Accessibility**: skip link, landmarks, no heading skips, 2px coral focus ring, links at least 24px tall, content fully visible without JavaScript.
 - **SEO**: canonical, hreflang (es, en, x-default), JSON-LD `ProfilePage` with `Person` as `mainEntity` (with `homeLocation` from `basics.location`), OG/Twitter cards, sitemap (redirects are never listed), PWA manifest and `apple-touch-icon`.
-- **Vanity redirects**: `/linkedin`, `/github`, `/x`, `/twitter`, `/youtube`, `/yt`, `/tiktok`, `/instagram` → external profiles, declared in `astro.config.mjs` (`redirects`) from `basics.urls` in `cv.es.json`. The build also writes `dist/_redirects` from the same map, so Cloudflare Pages answers each one with a single HTTP 302; the meta refresh pages with `noindex` stay as the fallback and serve `astro dev`.
+- **Vanity redirects**: `/linkedin`, `/github`, `/x`, `/twitter`, `/youtube`, `/yt`, `/blog`, `/tiktok`, `/instagram` → external profiles, declared in `astro.config.mjs` (`redirects`) from `basics.urls` in `cv.es.json`. The build also writes `dist/_redirects` from the same map, so Cloudflare Pages answers each one with a single HTTP 302; the meta refresh pages with `noindex` stay as the fallback and serve `astro dev`.
 - **Performance**: inlined CSS, two preloaded font files, no client JavaScript, no build-time network calls, immutable caching for fonts (`public/_headers`).
 
 ---
@@ -76,7 +76,6 @@ sergiomarquez-dev/
 │   ├── cv.en.json               # Portfolio data (English)
 │   ├── fonts/                   # Space Grotesk + Instrument Serif (latin woff2, versioned names)
 │   ├── favicon.ico / favicon.svg
-│   ├── blog/<slug>/             # Files an article links to (frozen designs, byte-identical so their sha256 can be checked)
 │   ├── apple-touch-icon.png     # 180x180 iOS icon
 │   ├── icon-192.{png,svg} / icon-512.png  # PWA icons
 │   ├── manifest.webmanifest     # PWA manifest
@@ -85,7 +84,7 @@ sergiomarquez-dev/
 │   └── robots.txt
 ├── src/
 │   ├── components/
-│   │   ├── BaseHead.astro       # Meta tags, preloads, manifest, hreflang, JSON-LD (noindex mode for 404; per-page JSON-LD and no hreflang for articles)
+│   │   ├── BaseHead.astro       # Meta tags, preloads, manifest, hreflang, JSON-LD (noindex mode for 404)
 │   │   ├── EmailLink.astro      # mailto link with a break opportunity after "@"
 │   │   ├── HomePage.astro       # Section composition
 │   │   ├── LanguageSwitcher.astro # Plain link to the other locale
@@ -95,9 +94,7 @@ sergiomarquez-dev/
 │   │   └── sections/            # Intro (front of the card), About, Projects, Experience
 │   ├── data/
 │   │   ├── cv.ts                # Typed loader + locale cache for cv JSON, pure view helpers
-│   │   ├── posts.ts             # Blog articles: frontmatter check, slug, newest first
-│   │   ├── blog/                # Blog articles in Markdown, one file each (Spanish only)
-│   │   └── __tests__/           # Unit tests (cv data, blog posts and helpers)
+│   │   └── __tests__/           # Unit tests (cv data and helpers)
 │   ├── i18n/
 │   │   ├── index.ts             # Locale config, translation dict, helpers
 │   │   └── __tests__/           # Unit tests (locale helpers, date formatting)
@@ -106,7 +103,6 @@ sergiomarquez-dev/
 │   ├── pages/
 │   │   ├── index.astro          # Home page (ES, default locale)
 │   │   ├── en/index.astro       # Home page (EN)
-│   │   ├── blog/                # Blog index and one page per article ([slug].astro; BlogPosting JSON-LD, no hreflang)
 │   │   └── 404.astro            # Static bilingual 404 (noindex)
 │   └── styles/
 │       ├── global.css           # Tokens, @font-face, base type, links, focus, section grid, print

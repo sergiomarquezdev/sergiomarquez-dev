@@ -5,14 +5,14 @@ on:
     branches:
       - main
     paths-ignore:
-      - "*.md"
+      - "**.md"
       - "docs/**"
       - ".vscode/**"
   pull_request:
     branches:
       - main
     paths-ignore:
-      - "*.md"
+      - "**.md"
       - "docs/**"
       - ".vscode/**"
   workflow_dispatch:

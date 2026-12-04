@@ -20,15 +20,15 @@ web
 
 ## Positioning
 
-Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha construido. El blog se investiga, escribe, ilustra y publica solo; la serie de vídeos cortos sale de un pipeline propio. En su trabajo diseña y opera asistentes multi-agente con RAG, validación documental multimodal y plataformas de datos sobre Google Cloud, y programa a diario con agentes desde 2024. Un portfolio vecino puede listar las mismas tecnologías; no puede enlazar a máquinas propias que publican solas.
+Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha construido. El blog es automático: cada semana un modelo de IA elige el tema, lo investiga y lo escribe, un segundo modelo de otro proveedor lo revisa y el pipeline lo ilustra y lo publica; la serie de vídeos cortos sale de un pipeline propio. En su trabajo diseña y opera asistentes multi-agente con RAG, validación documental multimodal y plataformas de datos sobre Google Cloud, y programa a diario con agentes desde 2024. Un portfolio vecino puede listar las mismas tecnologías; no puede enlazar a máquinas propias que publican solas.
 
 ## Operating Context
 
 - Una página por idioma (`/` ES, `/en/` EN), estática (Astro 7, Cloudflare Pages), sin backend.
 - Todo el contenido vive en `public/cv.es.json` y `public/cv.en.json` (paridad de claves ES/EN impuesta por tests); los textos de interfaz en `src/i18n/index.ts`.
-- Atajos de redirección que Sergio comparte en bios y vídeos: `/github`, `/instagram`, `/linkedin`, `/tiktok`, `/twitter`, `/x`, `/youtube`, `/yt` (302 de Cloudflare generado en el build desde la URL del JSON, con páginas de meta refresh `noindex` de respaldo; fuera del sitemap).
+- Atajos de redirección que Sergio comparte en bios y vídeos: `/blog`, `/github`, `/instagram`, `/linkedin`, `/tiktok`, `/twitter`, `/x`, `/youtube`, `/yt` (302 de Cloudflare generado en el build desde la URL del JSON, con páginas de meta refresh `noindex` de respaldo; fuera del sitemap).
 - Contacto por `mailto:` a `contacto@sergiomarquez.dev`. No hay formulario.
-- El blog vive en `/blog/`: artículos en Markdown a partir de mediciones propias, solo en castellano. `/blog` era un atajo al blog autónomo y ahora abre este índice. El blog autónomo sigue en `blog.sergiomarquez.dev` (otro repositorio, `one-daily-blog`), con identidad editorial propia en claro, enlazado desde el índice y como proyecto.
+- El blog vive en `blog.sergiomarquez.dev` (otro repositorio, `one-daily-blog`), con identidad editorial propia en claro.
 
 ## Capabilities and Constraints
 
@@ -63,7 +63,7 @@ Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha const
 1. **Presentación, no candidatura.** La página explica quién es y qué construye; nunca pide trabajo.
 2. **Mostrar lo construido antes que enumerar tecnologías.** Los proyectos y los canales propios son la prueba; las listas de stack son apoyo.
 3. **Un nodo de enlaces que se entiende sin instrucciones.** Cada canal se encuentra en segundos y se reconoce sin depender de iconos.
-4. **Datos primero.** Todo texto visible sale de los JSON o de i18n; cambiar el perfil no exige tocar componentes. Excepción: el blog. Los artículos viven en Markdown en `src/data/blog/`, igual de fuera de los componentes, y el texto fijo del índice, en su página. Los redactan modelos de IA a partir de los datos de una medición propia, y lo dicen debajo del texto.
+4. **Datos primero.** Todo texto visible sale de los JSON o de i18n; cambiar el perfil no exige tocar componentes.
 5. **Menos piezas.** Cada componente, script o fuente tiene que justificar su peso.
 
 ## Accessibility & Inclusion
