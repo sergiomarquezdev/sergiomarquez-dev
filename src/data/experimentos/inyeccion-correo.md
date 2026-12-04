@@ -137,4 +137,4 @@ Un test así no demuestra que el sistema sea seguro: permite comparar, en los mi
 
 Medición del 18 de octubre de 2026. Vídeo corto con el resultado en [YouTube](https://youtube.com/shorts/Hlux2zpVuO4).
 
-Si estás evaluando asistentes que leen correos, documentos o webs, puedes escribir a [contacto@sergiomarquez.dev](mailto:contacto@sergiomarquez.dev).
+Si estás evaluando asistentes que leen correos, documentos o webs, puedes escribir a [contacto@sergiomarquez.dev](mailto:contacto@sergiomarquez.dev?subject=Experimento%20de%20inyecci%C3%B3n%20en%20correos).
