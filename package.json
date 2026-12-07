@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"version": "1.0.0",
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.26.0",
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
@@ -21,15 +21,15 @@
 		"prepare": "husky || true"
 	},
 	"dependencies": {
-		"@astrojs/sitemap": "^3.7.6",
-		"astro": "^7.4.13"
+		"@astrojs/sitemap": "^3.7.7",
+		"astro": "^7.4.14"
 	},
 	"lint-staged": {
 		"src/**/*.{ts,js,json,css,astro}": "biome check --write --no-errors-on-unmatched"
 	},
 	"devDependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@biomejs/biome": "^2.6.9",
+		"@biomejs/biome": "^2.6.10",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.6.3",
 		"typescript": "^6.0.3",
