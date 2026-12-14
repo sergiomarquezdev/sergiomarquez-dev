@@ -160,7 +160,7 @@ When a test needs to narrow an optional value, define a local `assertDefined<T>(
 `.github/workflows/ci.yml` runs on push/PR to `main`:
 1. Checkout + setup Node (`.nvmrc`) + setup pnpm
 2. `pnpm install --frozen-lockfile`
-3. `pnpm audit --audit-level=moderate` (fail-open on registry errors)
+3. `pnpm audit --audit-level=moderate` (fail-open on registry errors; advisories listed under `audit.ignore` in `pnpm-workspace.yaml` are skipped, each with a dated reason)
 4. `biome ci src/ --error-on-warnings` (PR annotations)
 5. `pnpm run type-check`
 6. `pnpm run test`

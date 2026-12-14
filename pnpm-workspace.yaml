@@ -1,2 +1,12 @@
 allowBuilds:
   esbuild: true
+
+# css-what < 8.1.0 advisories (published 2026-12-10). Only path: astro -> svgo 4.1.0
+# -> css-select 6 -> css-what ^7, run at build time on the site's own SVGs (no user
+# input). No patched 7.x exists and css-select 6 cannot take 8.x, so they are ignored.
+# Re-check weekly; remove once svgo/css-select move to css-what >= 8.1.0. (2026-12-14)
+audit:
+  ignore:
+    - GHSA-4x64-245j-54h4
+    - GHSA-2xp8-p559-r942
+    - GHSA-9j36-46c5-8qff
