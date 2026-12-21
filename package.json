@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"version": "1.0.0",
-	"packageManager": "pnpm@12.29.0",
+	"packageManager": "pnpm@12.30.1",
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
@@ -22,7 +22,7 @@
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.8",
-		"astro": "^7.5.1"
+		"astro": "^7.5.2"
 	},
 	"lint-staged": {
 		"src/**/*.{ts,js,json,css,astro}": "biome check --write --no-errors-on-unmatched"
