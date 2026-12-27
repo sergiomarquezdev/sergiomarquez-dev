@@ -96,7 +96,7 @@ const channelGroups = getChannelGroups(cv);
 
   .contact__row--email :global(a) {
     display: inline-block;
-    font-size: var(--step-1);
+    font-size: clamp(var(--step-0), 6vw, var(--step-1));
     font-weight: 600;
     line-height: var(--lh-lede);
     color: var(--teal);
@@ -161,6 +161,10 @@ const channelGroups = getChannelGroups(cv);
 
     .intro__tagline {
       grid-column: 1 / 9;
+    }
+
+    .contact__row--email :global(a) {
+      font-size: clamp(var(--step-0), 2.25vw, var(--step-1));
     }
 
     /* Statement and contact share the card's bottom edge, on the rule */

@@ -57,6 +57,7 @@ export type CvData = {
 		github?: string[];
 		private?: boolean;
 		featured?: boolean;
+		image?: { src: string; width: number; height: number; alt: string };
 	}>;
 	certifications: Array<{
 		name: string;

@@ -28,7 +28,7 @@ const VISIBLE_HIGHLIGHTS = 4;
                 const stack = role.stack && role.stack.length > 0 && (
                   <p class="meta role__stack">
                     <span class="role__stack-label">{t(locale, "experience.stack")}</span>{" "}
-                    {role.stack.join(" · ")}
+                    {role.stack.join(", ")}
                   </p>
                 );
                 const list = (items: string[]) =>
@@ -72,9 +72,7 @@ const VISIBLE_HIGHLIGHTS = 4;
                   <li>
                     {cert.url ? <a href={cert.url}>{cert.name}</a> : cert.name}
                     <span class="certs__meta">
-                      {" · "}
-                      {cert.issuer}
-                      {" · "}
+                      {cert.issuer},{" "}
                       <time class="tabular" datetime={cert.date}>
                         {formatDate(cert.date, locale)}
                       </time>
@@ -213,6 +211,7 @@ const VISIBLE_HIGHLIGHTS = 4;
   }
 
   .certs__meta {
+    display: block;
     color: var(--ink-2);
   }
 

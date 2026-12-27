@@ -32,7 +32,7 @@ All tokens (inks, type steps, 8px spacing module, motion) are CSS custom propert
 - **Bilingual (i18n)**: ES at `/`, EN at `/en/`, language switcher as a plain link with `lang`/`hreflang`, and hreflang alternates. No automatic redirect by browser language.
 - **Data-driven content**: every section renders from `public/cv.{es,en}.json`; interface strings live in `src/i18n/index.ts`. Key parity between locales is enforced by tests.
 - **Front of the card** (first screen): name at display size, tagline, serif statement, and the contact block with the email as the main action plus the seven channels grouped in three rows: the blog (domain and description), videos (YouTube, TikTok, Instagram) and profiles (LinkedIn, X, GitHub). Links work from the first viewport.
-- **About, Projects, Experience**: headings hang in a margin column and stay pinned (`position: sticky`) while their section scrolls. Projects are grouped (publishing and generation, conversational agents, tools, games) with the featured one leading its group. The current role shows its four strongest highlights and folds the rest; earlier roles fold theirs into a native `<details>`. Certifications close the Experience section.
+- **About, Projects, Experience**: headings hang in a margin column and stay pinned (`position: sticky`) while their section scrolls. Projects are grouped (publishing and generation, conversational agents, tools, games) with the featured one leading its group. The blog and both games link through locally hosted screenshots. The current role shows its four strongest highlights and folds the rest; earlier roles fold theirs into a native `<details>`. Certifications close the Experience section.
 - **Back of the card** (footer, outside `<main>`): full-bleed teal flood with the email, the channel names and the language switch.
 - **Links overprint**: on hover and focus a link turns coral and its underline goes from 1px to 2px in a two-frame step (`steps(2)`, 90 ms). No other motion; `prefers-reduced-motion` removes it.
 - **Bilingual 404**: one static `404.html` (Cloudflare serves it for any path) with the message in Spanish and English, `noindex`, no canonical, hreflang or JSON-LD.
@@ -74,6 +74,7 @@ sergiomarquez-dev/
 │   ├── ads.txt                  # Google AdSense verification
 │   ├── cv.es.json               # Portfolio data (Spanish)
 │   ├── cv.en.json               # Portfolio data (English)
+│   ├── projects/                # WebP screenshots of the blog and games
 │   ├── fonts/                   # Space Grotesk + Instrument Serif (latin woff2, versioned names)
 │   ├── favicon.ico / favicon.svg
 │   ├── apple-touch-icon.png     # 180x180 iOS icon

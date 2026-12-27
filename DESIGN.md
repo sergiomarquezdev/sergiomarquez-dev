@@ -27,7 +27,7 @@ typography:
     fontSize: "clamp(3.25rem, 1rem + 9vw, 9rem)"
     fontWeight: 700
     lineHeight: 0.95
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.015em"
   statement:
     fontFamily: "Instrument Serif, Instrument Serif Fallback, Georgia, serif"
     fontSize: "clamp(2rem, 1rem + 3.6vw, 4.5rem)"
@@ -38,7 +38,6 @@ typography:
     fontSize: "clamp(1.625rem, 1.34rem + 1.2vw, 2.25rem)"
     fontWeight: 600
     lineHeight: 1.1
-    letterSpacing: "-0.02em"
   lede:
     fontFamily: "Instrument Serif, Instrument Serif Fallback, Georgia, serif"
     fontSize: "clamp(1.375rem, 1.16rem + 0.9vw, 1.875rem)"
@@ -168,9 +167,9 @@ A restrained two-ink palette on warm neutrals, with one state ink held in reserv
 **Character:** A geometric grotesk with a slight engineering edge sets the name, structure and data; a narrow, high-contrast serif speaks in the first person. Both are self-hosted, latin subset, `font-display: swap`, with size-adjusted fallbacks so the line box does not shift.
 
 ### Hierarchy
-- **Display** (700, `--step-4`, up to 9rem, 0.95, -0.035em, teal): the name on the card front and the 404 code, near the full container width on desktop. One per page.
+- **Display** (700, `--step-4`, up to 9rem, 0.95, -0.015em, teal): the name on the card front and the 404 code, near the full container width on desktop. One per page.
 - **Statement** (serif 400, `--step-statement`, up to 4.5rem, 1.1, max 18em): the presentation sentence on the card front, the second voice after the name.
-- **Headline** (600, `--step-2`, 1.1, -0.02em): section heads and the footer head.
+- **Headline** (600, `--step-2`, 1.1, normal spacing): section heads and the footer head.
 - **Lede** (serif 400, `--step-lede`, 1.3): About summary (max 34em), featured project headline, 404 message.
 - **Title** (600, `--step-1`, 1.1 to 1.3): primary email link on the card front. The featured project name uses `--step-3` at the same weight.
 - **Body** (400, `--step-0`, 1.6, max `--measure`): all running text, one size.
@@ -219,7 +218,7 @@ Four label/value rows on a 5.5rem label grid: Email, Blog, Videos, Profiles. The
 Headline style, hung in the margin column and sticky on wide screens. It is the real section title (an `h2`), not a decorative label above one.
 
 ### Project Index
-Projects are bucketed by the `group` field of the JSON, in a fixed order: publishing and generation, conversational agents, tools, games. Each group opens with a secondary-ink Body Strong head (the same voice as the company head in Experience, not a kicker). The featured project leads its group at `--step-3` in teal, with a serif Lede headline, Meta stack joined by " · " and its bare URL. The rest form rule-separated rows (`--s-3` block padding): name in Body Strong, optional "open source" Meta, then Body headline and Meta stack. Closed by a ruled "more on GitHub" link.
+Projects are bucketed by the `group` field of the JSON, in a fixed order: publishing and generation, conversational agents, tools, games. Each group opens with a secondary-ink Body Strong head (the same voice as the company head in Experience, not a kicker). The featured project leads its group at `--step-3` in teal, with a serif Lede headline, comma-separated Meta stack, bare URL and a wide screenshot. The two games sit side by side from 40rem, each with a linked screenshot above its name. Other projects form rule-separated rows (`--s-3` block padding): name in Body Strong, optional "open source" Meta, then Body headline and Meta stack. Closed by a ruled "more on GitHub" link.
 
 ### Experience Rows
 Roles grouped under a secondary-ink company head. The current role is in full ink with a teal title and its first four highlights shown (the JSON orders them strongest first); the remaining highlights and the stack fold into a `<details>` ("More about this role"); past roles use secondary-ink headlines and fold their detail into a `<details>` with a Label-style summary and teal marker.
@@ -246,8 +245,8 @@ Printing yields a plain two-ink sheet: tokens re-map to white paper and black in
 
 ### Don't:
 - **Don't** use coral at rest outside the monogram square and the email underline.
-- **Don't** add shadows, rounded corners, cards, chips or pills; stacks are " · "-joined text.
-- **Don't** add icons; channels and actions are named in text. The monogram is the only graphic.
+- **Don't** add shadows, rounded corners, cards, chips or pills; stacks are comma-separated text.
+- **Don't** add icons; channels and actions are named in text. Keep imagery to the monogram and real project screenshots.
 - **Don't** add a second flood panel or tint a section background.
 - **Don't** set Instrument Serif in italic, or use it for headings, labels or body.
 - **Don't** add mono labels or small caps kickers above headings.

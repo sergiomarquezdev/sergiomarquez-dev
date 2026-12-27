@@ -56,7 +56,8 @@ Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha const
 - One dAIly Blog en producción (`https://blog.sergiomarquez.dev`), con artículos e ilustraciones propias.
 - Juegos publicados en itch.io (One Bad Wire, Pingufly); repos públicos en GitHub (acestream-docker-home, búsqueda vectorial multimodal, agente personal con Google ADK, transcriptor de vídeo).
 - CV en PDF (`public/Profile.pdf`), no enlazado desde la página actual.
-- **No existen** y no deben inventarse: fotografía de Sergio en el repo, capturas de proyectos, testimonios, clientes, métricas publicables, logos de empresas, premios.
+- Capturas de la portada del blog y de las partidas de One Bad Wire y Pingufly en `public/projects/`, tomadas de sus páginas públicas.
+- **No existen** y no deben inventarse: fotografía de Sergio en el repo, testimonios, clientes, métricas publicables, logos de empresas, premios.
 
 ## Product Principles
 

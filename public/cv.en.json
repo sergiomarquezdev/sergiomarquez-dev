@@ -2,7 +2,7 @@
   "basics": {
     "name": "Sergio Márquez",
     "location": "Badajoz, Spain",
-    "tagline": "Backend & AI Engineer · Agents, RAG and LLMs · Badajoz, Spain",
+    "tagline": "Backend and AI engineer based in Badajoz, Spain",
     "email": "contacto@sergiomarquez.dev",
     "urls": {
       "site": "https://sergiomarquez.dev",
@@ -14,8 +14,8 @@
       "instagram": "https://www.instagram.com/sergiomarquezp_/",
       "blog": "https://blog.sergiomarquez.dev"
     },
-    "summary": "At VITALY I design and run LLM systems on Google Cloud, from multi-agent assistants with RAG and voice to document validation and data pipelines. I come from backend engineering and treat every model-backed system as one more service: designed, evaluated against data and operated with observability. I have coded with agents every day since 2024.",
-    "headline": "I build AI agents and systems that make it to production."
+    "summary": "At VITALY I build and run assistants that use retrieval-augmented generation (RAG) on Google Cloud. When I add new documents, I generate test cases from their content to evaluate the assistants’ answers. I’ve worked with coding agents every day since 2024.",
+    "headline": "I build and run voice assistants and systems that review documents."
   },
   "experience": [
     {
@@ -89,7 +89,7 @@
     {
       "name": "One dAIly Blog",
       "group": "publishing",
-      "headline": "Automated blog: every week an AI model picks the topic, researches it and writes the article, a second model from another provider reviews it, and the pipeline illustrates and publishes it, under the editorial rules I designed.",
+      "headline": "Every week, one model picks a technical topic, researches it and writes an article. A second model from a different provider reviews the draft. I designed the editorial rules and built the system that illustrates and publishes each piece.",
       "stack": [
         "Claude",
         "Codex",
@@ -100,31 +100,49 @@
       ],
       "url": "https://blog.sergiomarquez.dev",
       "private": true,
-      "featured": true
+      "featured": true,
+      "image": {
+        "src": "/projects/blog.webp",
+        "width": 1280,
+        "height": 440,
+        "alt": "One dAIly Blog homepage featuring an illustrated guide to AI agents"
+      }
     },
     {
       "name": "One Bad Wire",
       "group": "games",
-      "headline": "Puzzle game: fix the wiring of a telephone exchange before everything fails. Built with Godot, with an online leaderboard and a web build.",
+      "headline": "It’s 3 a.m. and the data center is down. Trace the cables with a tone probe to find the one plugged into the wrong port.",
       "stack": [
         "Godot",
         "GDScript",
         "Claude Code"
       ],
       "url": "https://sergiomarquezdev.itch.io/one-bad-wire",
-      "private": true
+      "private": true,
+      "image": {
+        "src": "/projects/one-bad-wire.webp",
+        "width": 880,
+        "height": 484,
+        "alt": "A tone probe facing a patch panel with color-coded cables"
+      }
     },
     {
       "name": "Pingufly",
       "group": "games",
-      "headline": "Launch a penguin as far as you can. A tribute to Yeti Sports, rebuilt in 3D with Godot and AI-generated models.",
+      "headline": "Five swings, one button. Time the yeti’s swing so the penguin skips across the ice and travels as far as possible.",
       "stack": [
         "Godot",
         "Meshy",
         "Blender"
       ],
       "url": "https://sergiomarquezdev.itch.io/pingufly",
-      "private": true
+      "private": true,
+      "image": {
+        "src": "/projects/pingufly.webp",
+        "width": 880,
+        "height": 496,
+        "alt": "A penguin at the edge of a snowy ledge with the yeti waiting below"
+      }
     },
     {
       "name": "Short AI videos",

@@ -21,9 +21,12 @@ const sections = groupProjects(projects);
           {sections.map((section) => (
             <div class="group">
               <h3 class="group__name">{t(locale, `projects.group.${section.group}` as const)}</h3>
-              <ul class="index" role="list">
+              <ul class:list={["index", { "index--games": section.group === "games" }]} role="list">
                 {section.projects.map((project) => {
                   const href = projectHref(project);
+                  const preview = project.image && (
+                    <img class="preview" {...project.image} loading="lazy" decoding="async" />
+                  );
                   if (project.featured) {
                     return (
                       <li class="featured">
@@ -31,10 +34,13 @@ const sections = groupProjects(projects);
                           {href ? <a href={href}>{project.name}</a> : project.name}
                         </h4>
                         <p class="featured__headline">{project.headline}</p>
-                        <p class="meta featured__stack">{project.stack.join(" · ")}</p>
+                        <p class="meta featured__stack">{project.stack.join(", ")}</p>
                         {href && (
                           <p class="featured__url">
-                            <a href={href}>{displayUrl(href)}</a>
+                            <a href={href}>
+                              {displayUrl(href)}
+                              {preview}
+                            </a>
                           </p>
                         )}
                       </li>
@@ -44,7 +50,12 @@ const sections = groupProjects(projects);
                     <li class="index__row">
                       <div class="index__name">
                         <h4 class="index__title">
-                          {href ? <a href={href}>{project.name}</a> : project.name}
+                          {href ? (
+                            <a href={href}>
+                              {preview}
+                              {project.name}
+                            </a>
+                          ) : project.name}
                         </h4>
                         {project.private === false && (
                           <p class="meta">{t(locale, "projects.openSource")}</p>
@@ -52,7 +63,7 @@ const sections = groupProjects(projects);
                       </div>
                       <div class="index__detail">
                         <p>{project.headline}</p>
-                        <p class="meta index__stack">{project.stack.join(" · ")}</p>
+                        <p class="meta index__stack">{project.stack.join(", ")}</p>
                       </div>
                     </li>
                   );
@@ -100,7 +111,6 @@ const sections = groupProjects(projects);
     font-size: var(--step-3);
     font-weight: 600;
     line-height: var(--lh-tight);
-    letter-spacing: var(--track-head);
     color: var(--teal);
   }
 
@@ -119,6 +129,44 @@ const sections = groupProjects(projects);
   .featured__url {
     margin-top: var(--s-1);
     overflow-wrap: anywhere;
+  }
+
+  .preview {
+    width: 100%;
+  }
+
+  .index--games .preview {
+    margin-bottom: var(--s-2);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .featured__url a,
+  .index--games a {
+    display: block;
+  }
+
+  .featured .preview {
+    margin-top: var(--s-3);
+    border: 1px solid var(--rule);
+  }
+
+  @media print {
+    .preview {
+      display: none;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .index--games {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-3);
+    }
+  }
+
+  .index--games .index__row {
+    align-content: start;
   }
 
   .index__row {
@@ -156,16 +204,16 @@ const sections = groupProjects(projects);
   }
 
   @media (min-width: 56rem) {
-    .index__row {
+    .index:not(.index--games) .index__row {
       grid-template-columns: repeat(9, minmax(0, 1fr));
       column-gap: var(--s-3);
     }
 
-    .index__name {
+    .index:not(.index--games) .index__name {
       grid-column: 1 / 4;
     }
 
-    .index__detail {
+    .index:not(.index--games) .index__detail {
       grid-column: 4 / 10;
     }
   }

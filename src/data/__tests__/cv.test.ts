@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { locales } from "../../i18n/index";
 import {
@@ -70,6 +71,20 @@ describe("cv data loader", () => {
 		// But name and email stay the same
 		expect(esData.basics.name).toBe(enData.basics.name);
 		expect(esData.basics.email).toBe(enData.basics.email);
+	});
+
+	it("shares local project screenshots with localized descriptions", () => {
+		const en = getCv("en").projects;
+		for (const [i, project] of getCv("es").projects.entries()) {
+			const image = project.image;
+			const translated = en[i]?.image;
+			expect(image?.src).toBe(translated?.src);
+			if (!image || !translated) continue;
+			expect(existsSync(`public${image.src}`)).toBe(true);
+			expect(image.alt.trim()).not.toBe("");
+			expect(translated.alt.trim()).not.toBe("");
+			expect(translated).toEqual({ ...image, alt: translated.alt });
+		}
 	});
 
 	it("has structural parity between locales", () => {

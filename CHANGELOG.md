@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Linked screenshots of One dAIly Blog, One Bad Wire and Pingufly, with localized descriptions. Refined the bilingual introduction, type spacing and technology lists. Updated the game descriptions to match the published versions.
+
 - Follow-ups of the design audit (2026-10-15):
   - Vanity links answer with one HTTP 302: the `cloudflare-redirects` integration in `astro.config.mjs` writes `dist/_redirects` from the same `socialRedirects` map (with and without trailing slash). Before, `/yt` cost a 308 to `/yt/` plus a meta refresh page, which stays as the fallback.
   - `basics.location` in both CVs ("Badajoz, España" / "Badajoz, Spain"), used as `homeLocation` in the JSON-LD `Person`.

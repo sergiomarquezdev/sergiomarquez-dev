@@ -105,6 +105,10 @@ Defined in `src/styles/global.css` under `:root`, redefined for dark under `@med
 - Space: 8px module (`--s-1` … `--s-8`), `--section`, `--gutter`, `--container: 72rem`
 - Shape and motion: `--radius: 0`, `--step-motion: 90ms steps(2, jump-none)`
 
+### Project screenshots
+
+An optional `project.image` in each CV supplies a local WebP path, intrinsic width and height, and localized alt text. The blog preview links to its homepage and each game preview shares the title link. Both languages use the same files in `public/projects/`. Screenshots load lazily and are hidden in print.
+
 ### Fonts
 
 Two files in `public/fonts/` (Space Grotesk variable, Instrument Serif 400; latin subset, Fontsource 5.3.0, version in the file name because `/fonts/*` is served immutable), declared with `@font-face` in `global.css` and preloaded in `BaseHead.astro`. Metric-matched `Fallback` faces (measured for the blog) keep the line box stable during the swap.
