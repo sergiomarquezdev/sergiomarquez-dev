@@ -1,5 +1,5 @@
 <div class="signal" aria-hidden="true">
-  <img src="/signal.webp" alt="" width="1440" height="1140" fetchpriority="high" />
+  <noscript><img src="/signal.webp" alt="" width="1440" height="1140" /></noscript>
   <canvas width="1440" height="1140" hidden></canvas>
   <span></span><span></span><span></span><span></span>
 </div>
@@ -10,6 +10,8 @@
   const area = canvas?.parentElement;
   const ctx = canvas instanceof HTMLCanvasElement && canvas.getContext("2d");
   if (area && ctx) {
+    draw(ctx);
+    ctx.canvas.hidden = false;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let x = 0;
@@ -23,20 +25,18 @@
       x += (targetX - x) * 0.15;
       y += (targetY - y) * 0.15;
       const settled = Math.hypot(targetX - x, targetY - y) < 0.4;
-      if (motion.matches || (settled && !targetX && !targetY)) {
-        ctx.canvas.hidden = true;
-        x = y = 0;
-        return;
+      if (settled || motion.matches) {
+        x = targetX;
+        y = targetY;
       }
       draw(ctx, x, y);
-      ctx.canvas.hidden = false;
-      if (!settled) frame = requestAnimationFrame(update);
+      if (!settled && !motion.matches) frame = requestAnimationFrame(update);
     }
 
     function move(nextX: number, nextY: number) {
       targetX = nextX;
       targetY = nextY;
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame && (targetX !== x || targetY !== y)) frame = requestAnimationFrame(update);
     }
     area.addEventListener("pointermove", (e) => {
       if (motion.matches || e.pointerType === "touch") return;
@@ -57,6 +57,7 @@
     mix-blend-mode: screen;
     align-self: center;
     width: 111%;
+    aspect-ratio: 24 / 19;
     margin-left: -5%;
     margin-block: -3%;
   }
@@ -75,15 +76,9 @@
     background-size: 24px 24px;
     mask-image: radial-gradient(ellipse, black, transparent 70%);
   }
-  canvas {
-    position: absolute;
-    inset: 0;
-  }
-  .signal:has(canvas:not([hidden])) img {
-    visibility: hidden;
-  }
   img,
   canvas {
+    height: auto;
     width: 100%;
     mix-blend-mode: screen;
   }

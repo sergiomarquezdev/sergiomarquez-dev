@@ -12,7 +12,7 @@ Live Site: [sergiomarquez.dev](https://sergiomarquez.dev)
 
 ## Design system
 
-A blue wave traces the S in Sergio beside the introduction. The curve responds to pointer movement and rests when the pointer leaves. A local WebP keeps the artwork visible on touchscreens, with reduced motion and without JavaScript. The S/M monogram also appears on the icons and social preview.
+A blue wave traces the S in Sergio beside the introduction. The curve responds to pointer movement and rests when the pointer leaves. The inline script draws the first frame directly on canvas. The artwork stays still on touchscreens and with reduced motion. A local WebP provides the same illustration without JavaScript. The S/M monogram also appears on the icons and social preview.
 
 See [DESIGN.md](./DESIGN.md) for typography, colors and responsive layout, and [global.css](./src/styles/global.css) for shared tokens.
 
@@ -72,7 +72,7 @@ sergiomarquez-dev/
 │   ├── icon-192.{png,svg} / icon-512.png  # PWA icons
 │   ├── manifest.webmanifest     # PWA manifest
 │   ├── og-image.png / og-image.svg
-│   ├── signal.webp              # Resting S illustration
+│   ├── signal.webp              # S illustration for browsers without scripts
 │   ├── Profile.pdf              # Resume PDF (not linked from the page)
 │   └── robots.txt
 ├── src/

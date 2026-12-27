@@ -30,4 +30,4 @@ Use the self-hosted variable Space Grotesk throughout. Set the name on two tight
 
 ## Motion and fallbacks
 
-The S rests on a faint dot grid. Mouse movement bends the curves. Stop drawing when settled. Use the static WebP for touch and reduced motion. Keep navigation, project links and contact available with scripts disabled. Print on white and show all project groups even when filtered.
+The S rests on a faint dot grid. Mouse movement bends the curves. Stop drawing when settled. Keep the first frame still for touch and reduced motion. Use the static WebP when JavaScript is disabled. Keep navigation, project links and contact available with scripts disabled. Print on white and show all project groups even when filtered.

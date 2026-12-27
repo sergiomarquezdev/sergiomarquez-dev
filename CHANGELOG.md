@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Draw the initial signal on canvas to avoid transferring the 298 KB poster on scripted visits. Keep the WebP for browsers with scripting disabled.
+
 - Redesigned both locales around a blue S-shaped signal, a new S/M monogram and one self-hosted typeface. Added responsive navigation and project filters, moved projects ahead of the biography, and refreshed the contact section, icons and social preview. The signal respects reduced motion and all content remains accessible without scripts.
 
 - Audit (2026-12-14): `pnpm-workspace.yaml` gains `audit.ignore` for the 3 moderate `css-what` < 8.1.0 advisories (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, published 2026-12-10). Their only path is `astro` → `svgo` 4.1.0 → `css-select` 6 → `css-what` ^7 at build time; no patched 7.x exists, so CI's `pnpm audit --audit-level=moderate` blocked every deploy. Remove the list once `svgo`/`css-select` move to `css-what` >= 8.1.0.

@@ -51,7 +51,7 @@ Layout.astro                    -- <html lang>, skip link, header, <main id="mai
 │   └── <slot />
 │       └── HomePage.astro
 │           ├── sections/Intro.astro       -- identity, project shortcut and social profiles
-│           │   └── Signal.astro           -- WebP poster and interactive canvas
+│           │   └── Signal.astro           -- Inline canvas and no-script WebP fallback
 │           ├── sections/Projects.astro    -- filterable project groups with a featured entry
 │           ├── sections/About.astro       -- summary and channel groups
 │           └── sections/Experience.astro  -- roles grouped by company (current open, earlier in <details>)
@@ -96,7 +96,7 @@ There is no locale detection script. Every visitor (and every crawler) gets the 
 
 ### Tokens and motion
 
-Shared colors, spacing, focus states and type sizes live in `src/styles/global.css`. See [DESIGN.md](../DESIGN.md) for visual guidelines. The decorative signal displays a local poster by default. Pointer movement adjusts the control points of 122 cubic paths. Animation frames stop when the curves settle. Touch input and reduced motion leave the poster in place.
+Shared colors, spacing, focus states and type sizes live in `src/styles/global.css`. See [DESIGN.md](../DESIGN.md) for visual guidelines. The decorative signal draws its initial frame with the same inline canvas code as the interaction. Only browsers with scripting disabled fetch the WebP inside `noscript`. Pointer movement adjusts the control points of 122 cubic paths. Animation frames stop when the curves settle. Touch input and reduced motion keep the initial frame static.
 
 ### Project screenshots
 
