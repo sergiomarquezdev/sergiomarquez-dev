@@ -23,7 +23,7 @@ See [DESIGN.md](./DESIGN.md) for typography, colors and responsive layout, and [
 - **Bilingual (i18n)**: ES at `/`, EN at `/en/`, language switcher as a plain link with `lang`/`hreflang`, and hreflang alternates. No automatic redirect by browser language.
 - **Data-driven content**: every section renders from `public/cv.{es,en}.json`; interface strings live in `src/i18n/index.ts`. Key parity between locales is enforced by tests.
 - **Navigation** gives direct access to projects, biography, experience, the blog and contact. The mobile menu falls back to visible links without scripts.
-- **Projects** lead with One dAIly Blog. Four category filters narrow the list. The blog and both games include local screenshots.
+- **Projects** lead with One dAIly Blog. Four featured projects pair local previews with links to the product or repository and a second resource. The ADK agent and two playable games follow. All seven are visible without scripts.
 - **About and experience** group seven channels by purpose and use native disclosures for role details. Certifications follow the roles.
 - **Contact** offers a direct email link, language switch and return to the top.
 - **Bilingual 404**: one static `404.html` (Cloudflare serves it for any path) with the message in Spanish and English, `noindex`, no canonical, hreflang or JSON-LD.
@@ -65,7 +65,7 @@ sergiomarquez-dev/
 │   ├── ads.txt                  # Google AdSense verification
 │   ├── cv.es.json               # Portfolio data (Spanish)
 │   ├── cv.en.json               # Portfolio data (English)
-│   ├── projects/                # WebP screenshots of the blog and games
+│   ├── projects/                # Local WebP previews of the seven projects
 │   ├── fonts/                   # Space Grotesk (Latin variable WOFF2)
 │   ├── favicon.ico / favicon.svg
 │   ├── apple-touch-icon.png     # 180x180 iOS icon

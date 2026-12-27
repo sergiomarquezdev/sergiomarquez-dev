@@ -16,10 +16,8 @@ src/data/cv.ts
                              label from a constant map (Blog, LinkedIn, X, YouTube, TikTok, Instagram, GitHub)
   getChannelGroups(cv)    -- channels bucketed by platform into blog / video / profiles (fixed order),
                              with a shared description only when every member has the same one
-  groupProjects(projects) -- projects bucketed by their `group` (PROJECT_GROUPS order), featured first
   groupByCompany(exp)     -- consecutive roles at one company under one heading; first role is current
   projectHref(project)    -- public url, else first repo unless private
-  displayUrl(href)        -- URL without scheme or trailing slash, for running text
         |
         v
 src/pages/{index,en/index}.astro
@@ -52,18 +50,18 @@ Layout.astro                    -- <html lang>, skip link, header, <main id="mai
 │       └── HomePage.astro
 │           ├── sections/Intro.astro       -- identity, project shortcut and social profiles
 │           │   └── Signal.astro           -- Inline canvas and no-script WebP fallback
-│           ├── sections/Projects.astro    -- filterable project groups with a featured entry
+│           ├── sections/Projects.astro    -- four featured projects followed by three more
 │           ├── sections/About.astro       -- summary and channel groups
 │           └── sections/Experience.astro  -- roles grouped by company (current open, earlier in <details>)
 │                                             + certifications
 └── SiteFooter.astro            -- EmailLink, LanguageSwitcher, copyright and back to top
 ```
 
-Astro renders the navigation and all projects into the HTML. Small scripts in `SiteHeader` and `Projects` enable the menu and filter buttons, respectively. `Signal` uses `src/signal.ts` for pointer interaction. Shared inline SVG icons live in `Icon.astro`.
+Astro renders the navigation and all projects into the HTML. A script in `SiteHeader` enables the compact menu. The gallery needs no client script. `Signal` uses `src/signal.ts` for pointer interaction. Shared inline SVG icons live in `Icon.astro`.
 
 ### Heading outline
 
-`h1` = name (404: "404", plus a visually hidden message in both languages). `h2` = Projects, About, Experience, and the footer "Contact". Projects use `h3` for each group head and `h4` for every project name; Experience uses `h3` for the company and for "Certifications", `h4` for each role.
+`h1` = name (404: "404", plus a visually hidden message in both languages). `h2` = Featured projects, Other projects, About, Experience and Contact. Each project has an `h3`. Experience uses `h3` for the company and for "Certifications", `h4` for each role.
 
 ## i18n Strategy
 
@@ -100,7 +98,9 @@ Shared colors, spacing, focus states and type sizes live in `src/styles/global.c
 
 ### Project screenshots
 
-An optional `project.image` in each CV supplies a local WebP path, intrinsic width and height, and localized alt text. The blog preview links to its homepage and each game preview shares the title link. Both languages use the same files in `public/projects/`. Screenshots load lazily and are hidden in print.
+Each CV lists seven projects in display order. `Projects.astro` preserves that order within the featured and secondary lists. The four featured entries include a localized `resource` link. `projectHref()` picks the public destination shared by the preview and title. A video links to the specific YouTube Short without loading an external player.
+
+Every `project.image` supplies a local WebP, intrinsic dimensions and localized alternative text. The search form and ADK screenshots show example inputs without a backend response. The AceStream screenshot shows the offline player controls. The video preview combines three stills from the Google Lens episode. Both languages share the assets in `public/projects/`. Screenshots load lazily and are hidden in print.
 
 ### Fonts and layout
 
@@ -123,7 +123,7 @@ The favicon, install icons, Apple touch icon and social preview share the S/M ma
 ### What is Tested
 
 - **cv.ts** (`src/data/__tests__/cv.test.ts`): structure across locales, structural and recursive key parity between ES and EN, https URLs, known channel platforms, `getChannels()` resolving every channel to an https link with a label, and no `Stack:` line left inside `highlights`.
-- **cv.ts helpers** (same file): `getChannelGroups()` (every channel once, same groups in ES and EN, shared description only when identical), `groupProjects()` (every project once, featured first, group order), project `group` valid and equal in both locales, `groupByCompany()` (grouping, only the first role current, a returning company opens a new group, input not mutated), `projectHref()` (url wins, private repos never link) and `displayUrl()`.
+- **cv.ts helpers** (same file): `getChannelGroups()` (every channel once, same groups in ES and EN, shared description only when identical), the seven project destinations in both locales, the four featured resources, preview files, the direct video link, `groupByCompany()` (grouping, only the first role current, a returning company opens a new group, input not mutated), and `projectHref()` (public URL first, private repositories excluded).
 - **i18n** (`src/i18n/__tests__/i18n.test.ts`): `getLocale()` fallback, `otherLocale()`, `homePath()`, and `formatDate()` (year-only and invalid dates kept as-is, month names per locale, and the first day of a month formatted in UTC so the build machine's time zone cannot shift it back a month; that test sets `process.env.TZ` west of UTC itself, so it catches the regression on CI and on any local machine).
 
 ### Why These

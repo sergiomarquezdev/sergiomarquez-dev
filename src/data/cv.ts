@@ -4,11 +4,6 @@ import { type Locale, locales } from "../i18n/index";
 
 export type CvPlatform = "blog" | "linkedin" | "x" | "youtube" | "tiktok" | "instagram" | "github";
 
-export type CvProjectGroup = "publishing" | "agents" | "tools" | "games";
-
-/** Order in which project groups are shown. */
-export const PROJECT_GROUPS: readonly CvProjectGroup[] = ["publishing", "agents", "tools", "games"];
-
 export interface CvWritingChannel {
 	platform: CvPlatform;
 	handle: string;
@@ -50,14 +45,15 @@ export type CvData = {
 	}>;
 	projects: Array<{
 		name: string;
-		group: CvProjectGroup;
 		headline: string;
 		stack: string[];
 		url?: string;
 		github?: string[];
 		private?: boolean;
 		featured?: boolean;
-		image?: { src: string; width: number; height: number; alt: string };
+		video?: boolean;
+		resource?: { label: string; url: string };
+		image: { src: string; width: number; height: number; alt: string };
 	}>;
 	certifications: Array<{
 		name: string;
@@ -144,31 +140,6 @@ export function getChannelGroups(cv: CvData): CvChannelGroup[] {
 
 export type CvProject = CvData["projects"][number];
 
-export interface CvProjectSection {
-	group: CvProjectGroup;
-	projects: CvProject[];
-}
-
-/**
- * Projects bucketed by `group` in PROJECT_GROUPS order, JSON order inside each
- * group. The featured project leads its group. A project whose group is not in
- * PROJECT_GROUPS fails the build instead of silently dropping off the page.
- */
-export function groupProjects(projects: CvProject[]): CvProjectSection[] {
-	const unplaced = projects.filter((project) => !PROJECT_GROUPS.includes(project.group));
-	if (unplaced.length > 0) {
-		const names = unplaced.map((project) => `${project.name} (${String(project.group)})`);
-		throw new Error(`Projects with an unknown group: ${names.join(", ")}`);
-	}
-	return PROJECT_GROUPS.flatMap((group) => {
-		const members = projects.filter((project) => project.group === group);
-		if (members.length === 0) return [];
-		const featured = members.filter((project) => project.featured);
-		const rest = members.filter((project) => !project.featured);
-		return [{ group, projects: [...featured, ...rest] }];
-	});
-}
-
 export type CvRole = CvData["experience"][number] & { current: boolean };
 
 export interface CvCompanyGroup {
@@ -194,11 +165,6 @@ export function groupByCompany(experience: CvData["experience"]): CvCompanyGroup
 /** Link target of a project: private repos never link to their code; a public URL still wins. */
 export function projectHref(project: CvProject): string | undefined {
 	return project.url ?? (project.private ? undefined : project.github?.[0]);
-}
-
-/** A URL as shown in running text: no scheme, no trailing slash. */
-export function displayUrl(href: string): string {
-	return href.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
 function loadCv(locale: Locale): CvData {

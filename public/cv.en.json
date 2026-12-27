@@ -88,14 +88,11 @@
   "projects": [
     {
       "name": "One dAIly Blog",
-      "group": "publishing",
-      "headline": "Every week, one model picks a technical topic, researches it and writes an article. A second model from a different provider reviews the draft. I designed the editorial rules and built the system that illustrates and publishes each piece.",
+      "headline": "I built a system that picks a technical question each week, researches it and drafts an article. A separate review checks the facts against external sources before publication.",
       "stack": [
         "Claude",
         "Codex",
-        "fal.ai FLUX",
         "Astro",
-        "Node.js",
         "PostgreSQL"
       ],
       "url": "https://blog.sergiomarquez.dev",
@@ -106,12 +103,105 @@
         "width": 1280,
         "height": 440,
         "alt": "One dAIly Blog homepage featuring an illustrated guide to AI agents"
+      },
+      "resource": {
+        "label": "Editorial process",
+        "url": "https://blog.sergiomarquez.dev/editorial/"
+      }
+    },
+    {
+      "name": "Multimodal Vector Search",
+      "headline": "A search for “Italian food” can find an untagged photo of pizza. The search engine indexes text, images, scanned PDFs, audio and video in the same vector space.",
+      "stack": [
+        "FastAPI",
+        "Vertex AI",
+        "MongoDB Atlas Local"
+      ],
+      "github": [
+        "https://github.com/sergiomarquezdev/gemini-embeddings-2-mongo-demo"
+      ],
+      "private": false,
+      "featured": true,
+      "image": {
+        "src": "/projects/search.webp",
+        "width": 1040,
+        "height": 440,
+        "alt": "Demo search form with the Spanish query for “Italian food”"
+      },
+      "resource": {
+        "label": "Search examples",
+        "url": "https://github.com/sergiomarquezdev/gemini-embeddings-2-mongo-demo#smoke-checklist-pre-recording"
+      }
+    },
+    {
+      "name": "Short AI videos",
+      "headline": "How does Google Lens translate a sign while keeping the lettering in place? I code the animations for this Spanish series and sync the narration and captions word by word.",
+      "stack": [
+        "TypeScript",
+        "Remotion",
+        "ElevenLabs"
+      ],
+      "url": "https://www.youtube.com/shorts/sFigdUYhLtI",
+      "private": true,
+      "featured": true,
+      "video": true,
+      "image": {
+        "src": "/projects/lens.webp",
+        "width": 990,
+        "height": 587,
+        "alt": "Three frames from the episode on translating a sign with Google Lens"
+      },
+      "resource": {
+        "label": "More videos",
+        "url": "https://www.youtube.com/@sergio_marquezp/shorts"
+      }
+    },
+    {
+      "name": "AceStream Docker Home",
+      "headline": "On Windows, one script starts Docker, pulls the image and opens the player in your browser. I also documented the manual setup for Linux and macOS.",
+      "stack": [
+        "Docker",
+        "Python",
+        "Shell"
+      ],
+      "github": [
+        "https://github.com/sergiomarquezdev/acestream-docker-home"
+      ],
+      "private": false,
+      "featured": true,
+      "image": {
+        "src": "/projects/acestream.webp",
+        "width": 1024,
+        "height": 432,
+        "alt": "AceStream web player with a link field and language switcher"
+      },
+      "resource": {
+        "label": "Setup guide",
+        "url": "https://github.com/sergiomarquezdev/acestream-docker-home#quick-start-on-windows-recommended"
+      }
+    },
+    {
+      "name": "Personal agent with ADK",
+      "headline": "A routing agent hands each question to a specialist that reads my CV or searches my blog.",
+      "stack": [
+        "Python",
+        "Google ADK",
+        "FastAPI"
+      ],
+      "github": [
+        "https://github.com/sergiomarquezdev/adk-agent-personal"
+      ],
+      "private": false,
+      "image": {
+        "src": "/projects/assistant.webp",
+        "width": 880,
+        "height": 495,
+        "alt": "Assistant interface with a question about my GitHub projects"
       }
     },
     {
       "name": "One Bad Wire",
-      "group": "games",
-      "headline": "It’s 3 a.m. and the data center is down. Trace the cables with a tone probe to find the one plugged into the wrong port.",
+      "headline": "It’s 3 a.m. and the data center is down. Trace the cables with a tone probe to find the bad connection. Play on desktop.",
       "stack": [
         "Godot",
         "GDScript",
@@ -128,7 +218,6 @@
     },
     {
       "name": "Pingufly",
-      "group": "games",
       "headline": "Five swings, one button. Time the yeti’s swing so the penguin skips across the ice and travels as far as possible.",
       "stack": [
         "Godot",
@@ -143,138 +232,6 @@
         "height": 496,
         "alt": "A penguin at the edge of a snowy ledge with the yeti waiting below"
       }
-    },
-    {
-      "name": "Short AI videos",
-      "group": "publishing",
-      "headline": "A daily series of vertical videos explaining AI concepts, produced by my own pipeline: script, voice, animation and captions.",
-      "stack": [
-        "TypeScript",
-        "Remotion",
-        "ElevenLabs"
-      ],
-      "url": "https://www.youtube.com/@sergio_marquezp",
-      "private": true
-    },
-    {
-      "name": "WhatsApp AI Agent",
-      "group": "agents",
-      "headline": "Self-hosted WhatsApp agent: hot-swappable LLM, Whisper voice-note transcription, at-least-once delivery, and multi-arch Docker deployment.",
-      "stack": [
-        "TypeScript",
-        "Baileys",
-        "Next.js",
-        "Whisper",
-        "SQLite",
-        "Docker"
-      ],
-      "private": true
-    },
-    {
-      "name": "AI Voice Receptionist 24/7",
-      "group": "agents",
-      "headline": "Conversational phone agent (ASR + LLM + TTS loop) that answers calls, handles questions and manages appointments by voice, integrated with telephony and scheduling.",
-      "stack": [
-        "ElevenLabs Conversational AI",
-        "Gemini",
-        "Cloudflare Workers",
-        "SIP",
-        "GoHighLevel"
-      ],
-      "private": true
-    },
-    {
-      "name": "AI Video Ad Generator",
-      "group": "publishing",
-      "headline": "From a text brief to a complete 9:16 vertical video ad: Gemini script, ElevenLabs voice, CLIP-reranked b-roll, and ffmpeg render. Fully automated.",
-      "stack": [
-        "Gemini 2.5 Flash",
-        "ElevenLabs",
-        "fal.ai FLUX",
-        "Replicate CLIP",
-        "ffmpeg",
-        "Next.js"
-      ],
-      "private": true
-    },
-    {
-      "name": "acestream-docker-home",
-      "group": "tools",
-      "headline": "One-click Acestream on Windows, Linux and macOS via Docker, with a bilingual (EN/ES) web player.",
-      "stack": [
-        "Docker",
-        "Python",
-        "Shell"
-      ],
-      "url": "https://github.com/sergiomarquezdev/acestream-docker-home",
-      "github": [
-        "https://github.com/sergiomarquezdev/acestream-docker-home"
-      ],
-      "private": false
-    },
-    {
-      "name": "Multimodal Vector Search",
-      "group": "tools",
-      "headline": "Semantic search over text, image, PDF with OCR, audio, and video using gemini-embedding-2 on Vertex AI and MongoDB Atlas.",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "Vertex AI",
-        "gemini-embedding-2",
-        "MongoDB Atlas"
-      ],
-      "url": "https://github.com/sergiomarquezdev/gemini-embeddings-2-mongo-demo",
-      "github": [
-        "https://github.com/sergiomarquezdev/gemini-embeddings-2-mongo-demo"
-      ],
-      "private": false
-    },
-    {
-      "name": "AI Photo Transformer",
-      "group": "publishing",
-      "headline": "AI portrait transformation: Gemini classifies and enhances the prompt and Seedream 4 generates the 4K image, with streaming progress (SSE).",
-      "stack": [
-        "FastAPI",
-        "Python",
-        "Gemini 2.0 Flash",
-        "Replicate",
-        "Seedream 4",
-        "PostgreSQL"
-      ],
-      "private": true
-    },
-    {
-      "name": "Personal AI Agent (Google ADK)",
-      "group": "agents",
-      "headline": "Multi-agent system with Google ADK (orchestrator and specialists) that answers about my CV and searches my blog with real tool use.",
-      "stack": [
-        "Python",
-        "FastAPI",
-        "Google ADK",
-        "Gemini",
-        "Docker"
-      ],
-      "url": "https://github.com/sergiomarquezdev/adk-agent-personal",
-      "github": [
-        "https://github.com/sergiomarquezdev/adk-agent-personal"
-      ],
-      "private": false
-    },
-    {
-      "name": "Video Transcriber & AI Summarizer",
-      "group": "tools",
-      "headline": "CLI for CUDA-accelerated transcription with Whisper, multi-provider AI summaries, and LinkedIn/Twitter content generation.",
-      "stack": [
-        "Python",
-        "Whisper",
-        "Gemini",
-        "PyTorch",
-        "CUDA"
-      ],
-      "github": [
-        "https://github.com/sergiomarquezdev/yt-transcriber"
-      ],
-      "private": false
     }
   ],
   "writing": {

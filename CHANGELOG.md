@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Curated the bilingual portfolio into four featured projects (One dAIly Blog, multimodal search, short videos and AceStream) and three more (the ADK agent, One Bad Wire and Pingufly). Replaced category filters with linked local previews and direct links to the editorial process, sample searches, video and installation guide.
+
 - Draw the initial signal on canvas to avoid transferring the 298 KB poster on scripted visits. Keep the WebP for browsers with scripting disabled.
 
 - Redesigned both locales around a blue S-shaped signal, a new S/M monogram and one self-hosted typeface. Added responsive navigation and project filters, moved projects ahead of the biography, and refreshed the contact section, icons and social preview. The signal respects reduced motion and all content remains accessible without scripts.

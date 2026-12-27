@@ -4,13 +4,10 @@ import { locales } from "../../i18n/index";
 import {
 	type CvData,
 	type CvProject,
-	displayUrl,
 	getChannelGroups,
 	getChannels,
 	getCv,
 	groupByCompany,
-	groupProjects,
-	PROJECT_GROUPS,
 	projectHref,
 } from "../cv";
 
@@ -78,12 +75,14 @@ describe("cv data loader", () => {
 		for (const [i, project] of getCv("es").projects.entries()) {
 			const image = project.image;
 			const translated = en[i]?.image;
-			expect(image?.src).toBe(translated?.src);
-			if (!image || !translated) continue;
+			expect(image.src).toBe(translated?.src);
+			expect(image.width).toBeGreaterThan(0);
+			expect(image.height).toBeGreaterThan(0);
+			expect(image.src).toMatch(/^\/projects\/[a-z-]+\.webp$/);
 			expect(existsSync(`public${image.src}`)).toBe(true);
 			expect(image.alt.trim()).not.toBe("");
-			expect(translated.alt.trim()).not.toBe("");
-			expect(translated).toEqual({ ...image, alt: translated.alt });
+			expect(translated?.alt.trim()).toBeTruthy();
+			expect(translated).toEqual({ ...image, alt: translated?.alt });
 		}
 	});
 
@@ -231,7 +230,7 @@ describe("groupByCompany", () => {
 describe("projectHref", () => {
 	const project = (extra: Partial<CvProject>): CvProject => ({
 		name: "P",
-		group: "tools",
+		image: { src: "/projects/example.webp", width: 20, height: 10, alt: "Example" },
 		headline: "",
 		stack: [],
 		...extra,
@@ -257,64 +256,57 @@ describe("projectHref", () => {
 	});
 });
 
-describe("displayUrl", () => {
-	it("drops the scheme and the trailing slash", () => {
-		expect(displayUrl("https://example.dev/")).toBe("example.dev");
-		expect(displayUrl("http://example.dev/path/")).toBe("example.dev/path");
+describe("project selection", () => {
+	it("keeps the same seven destinations in editorial order in both languages", () => {
+		const es = getCv("es").projects.map(projectHref);
+		expect(es).toHaveLength(7);
+		expect(new Set(es).size).toBe(7);
+		for (const url of es) expect(url).toMatch(/^https:\/\//);
+		expect(getCv("en").projects.map(projectHref)).toEqual(es);
 	});
 
-	it("leaves a bare host untouched", () => {
-		expect(displayUrl("example.dev")).toBe("example.dev");
-	});
-});
-
-describe("project groups", () => {
-	it("gives every project a known group, the same one in both locales", () => {
-		const es = getCv("es").projects;
-		const en = getCv("en").projects;
-		es.forEach((project, i) => {
-			expect(PROJECT_GROUPS, `es: ${project.name}`).toContain(project.group);
-			expect(en[i]?.group, `en[${i}] group`).toBe(project.group);
-		});
-	});
-
-	it("places every project exactly once, featured first in its group", () => {
-		const projects = getCv("es").projects;
-		const sections = groupProjects(projects);
-		const placed = sections.flatMap((section) => section.projects);
-		expect(placed).toHaveLength(projects.length);
-		expect(new Set(placed).size).toBe(projects.length);
-		for (const section of sections) {
-			const featuredIndex = section.projects.findIndex((project) => project.featured);
-			expect(featuredIndex).toBeLessThanOrEqual(0);
+	it("leads with four featured projects and three more projects", () => {
+		for (const locale of locales) {
+			const projects = getCv(locale).projects;
+			expect(projects.map((p) => Boolean(p.featured))).toEqual([
+				true,
+				true,
+				true,
+				true,
+				false,
+				false,
+				false,
+			]);
 		}
 	});
 
-	it("fails loudly on a project with an unknown group", () => {
-		const stray = { name: "stray", group: "misc", headline: "", stack: [] };
-		expect(() => groupProjects([stray as unknown as CvProject])).toThrow(/stray \(misc\)/);
+	it("offers a second public resource for each featured project", () => {
+		for (const locale of locales) {
+			for (const project of getCv(locale).projects.filter((p) => p.featured)) {
+				expect(project.resource?.label.trim()).toBeTruthy();
+				expect(project.resource?.url).toMatch(/^https:\/\//);
+				expect(project.resource?.url).not.toBe(projectHref(project));
+			}
+		}
 	});
 
-	it("follows PROJECT_GROUPS order and keeps JSON order inside a group", () => {
-		const p = (name: string, group: CvProject["group"], featured = false): CvProject => ({
-			name,
-			group,
-			headline: "",
-			stack: [],
-			featured,
-		});
-		const sections = groupProjects([
-			p("game", "games"),
-			p("tool-a", "tools"),
-			p("tool-b", "tools"),
-			p("star", "tools", true),
-		]);
-		expect(sections.map((section) => section.group)).toEqual(["tools", "games"]);
-		expect(sections[0]?.projects.map((project) => project.name)).toEqual([
-			"star",
-			"tool-a",
-			"tool-b",
-		]);
+	it("links the video preview to one specific episode", () => {
+		for (const locale of locales) {
+			const videos = getCv(locale).projects.filter((p) => p.video);
+			expect(videos).toHaveLength(1);
+			expect(videos[0]?.url).toMatch(/^https:\/\/www\.youtube\.com\/shorts\/[\w-]+$/);
+		}
+	});
+
+	it("keeps private repository URLs out of both the content and the references", () => {
+		for (const locale of locales) {
+			for (const project of getCv(locale).projects.filter((p) => p.private)) {
+				expect(project.github).toBeUndefined();
+				for (const url of [projectHref(project), project.resource?.url]) {
+					if (url) expect(new URL(url).hostname).not.toBe("github.com");
+				}
+			}
+		}
 	});
 });
 

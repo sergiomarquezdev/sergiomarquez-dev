@@ -25,9 +25,9 @@ Use the self-hosted variable Space Grotesk throughout. Set the name on two tight
 
 - Center the page within 110rem. Keep the introduction and signal side by side above 46rem. On phones, put the name, role, statement and links before the signal.
 - Keep the blog and contact links in the navigation. On compact screens the menu opens in the page flow. Without scripts, leave navigation visible.
-- Lead with the work. Show all projects initially and expose four category filters with a visible selected state. Use genuine screenshots for the featured blog and games. Use rows for the other projects. Only show outgoing arrows for real destinations.
+- Lead with the work. Show four featured projects in two columns and three more in a smaller gallery. Stack them on phones. Link each screenshot and title to the same destination. Mark repositories with the GitHub icon. The play symbol opens a specific video. Give each featured project a second link for context or setup.
 - Place the biography and named channels on a raised surface. Group experience by employer, with the current highlights visible and further details in native disclosures. Close with a prominent email link that wraps at the domain on small screens.
 
 ## Motion and fallbacks
 
-The S rests on a faint dot grid. Mouse movement bends the curves. Stop drawing when settled. Keep the first frame still for touch and reduced motion. Use the static WebP when JavaScript is disabled. Keep navigation, project links and contact available with scripts disabled. Print on white and show all project groups even when filtered.
+The S rests on a faint dot grid. Mouse movement bends the curves. Stop drawing when settled. Keep the first frame still for touch and reduced motion. Use the static WebP when JavaScript is disabled. Keep navigation, project links and contact available with scripts disabled. Print the complete text on white without previews.

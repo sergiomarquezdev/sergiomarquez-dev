@@ -1,5 +1,5 @@
 ---
-import { type CvData, displayUrl, groupProjects, projectHref } from "../../data/cv";
+import { type CvData, projectHref } from "../../data/cv";
 import { type Locale, t } from "../../i18n/index";
 import Icon from "../Icon.astro";
 
@@ -9,86 +9,54 @@ interface Props {
 	locale: Locale;
 }
 const { projects, githubUrl, locale } = Astro.props;
-const sections = groupProjects(projects);
+const groups = [
+	{ title: t(locale, "projects.featured"), items: projects.filter((p) => p.featured) },
+	{ title: t(locale, "projects.other"), items: projects.filter((p) => !p.featured) },
+];
 ---
 
 <section class="section" id="projects" aria-labelledby="projects-title">
   <div class="container">
-    <div class="toolbar">
-      <h2 class="section__head" id="projects-title">{t(locale, "section.projects")}</h2>
-      <div class="filters" role="group" aria-labelledby="projects-title" hidden>
-        <button type="button" aria-pressed="true" data-filter="all">{t(locale, "projects.all")}</button>
-        {
-          sections.map(({ group }) => (
-            <button type="button" aria-pressed="false" data-filter={group}>
-              {t(locale, `projects.group.${group}` as const)}
-            </button>
-          ))
-        }
-      </div>
-    </div>
     {
-      sections.map(({ group, projects: entries }) => (
-        <div class="collection" data-category={group}>
-          <h3 class="visually-hidden">{t(locale, `projects.group.${group}` as const)}</h3>
-          <ul class:list={["index", { games: group === "games" }]} role="list">
-            {entries.map((project) => {
+      groups.map(({ title, items }, index) => (
+        <div class={index === 0 ? "featured" : "other"}>
+          <div class="heading">
+            <h2 class="section__head" id={index === 0 ? "projects-title" : undefined}>{title}</h2>
+            {index === 0 && (
+              <a href={githubUrl}>
+                <Icon name="github" size={18} />
+                {t(locale, "projects.more")}
+                <Icon name="arrow" size={16} />
+              </a>
+            )}
+          </div>
+          <ul role="list">
+            {items.map((project) => {
               const href = projectHref(project);
-              const feature = project.featured;
-              const preview = project.image;
-              const title = (
-                <h4 translate={feature || group === "games" ? "no" : undefined}>
-                  {href ? (
-                    <a href={href}>
-                      {project.name}
-                      <Icon name="arrow" size={22} />
-                    </a>
-                  ) : (
-                    project.name
-                  )}
-                </h4>
-              );
-              const stack = <p class="meta stack">{project.stack.join(", ")}</p>;
-              if (feature)
-                return (
-                  <li class="feature">
-                    <div class="description">
-                      <p class="flag">
-                        <span />
-                        {t(locale, "projects.featured")}
-                      </p>
-                      {title}
-                      <p>{project.headline}</p>
-                      {stack}
-                    </div>
-                    {preview && (
-                      <div class="browser">
-                        <div class="chrome" aria-hidden="true">
-                          <i />
-                          <i />
-                          <i />
-                          {href && <span>{displayUrl(href)}</span>}
-                        </div>
-                        <img {...preview} loading="lazy" decoding="async" />
-                      </div>
-                    )}
-                  </li>
-                );
+              const source = !project.url && !project.private && project.github?.[0];
               return (
                 <li class="project">
-                  {preview && <img {...preview} loading="lazy" decoding="async" />}
-                  <div>
-                    {title}
-                    {project.private === false && (
-                      <span class="source">
-                        <Icon name="github" size={15} />
-                        {t(locale, "projects.openSource")}
-                      </span>
-                    )}
+                  <div class:list={["visual", { video: project.video }]}>
+                    <img {...project.image} loading="lazy" decoding="async" />
+                    {project.video && <span class="play" aria-hidden="true" />}
                   </div>
-                  <div>
-                    <p>{project.headline}</p>
-                    {stack}
+                  <h3>
+                    <a href={href}>
+                      {project.name}
+                      <Icon name={source ? "github" : "arrow"} size={22} />
+                      {source && <span class="visually-hidden"> (GitHub)</span>}
+                      {project.video && <span class="visually-hidden"> ({t(locale, "projects.video")})</span>}
+                    </a>
+                  </h3>
+                  <p>{project.headline}</p>
+                  <div class="foot">
+                    <p class="meta">{project.stack.join(", ")}</p>
+                    {project.resource && (
+                      <a href={project.resource.url}>
+                        {project.resource.label}
+                        <Icon name="arrow" size={16} />
+                      </a>
+                    )}
                   </div>
                 </li>
               );
@@ -97,250 +65,193 @@ const sections = groupProjects(projects);
         </div>
       ))
     }
-    <a class="more" href={githubUrl}>{t(locale, "projects.more")}<Icon name="arrow" size={19} /></a>
   </div>
 </section>
-<script>
-  const filters = document.querySelector<HTMLElement>(".filters");
-  if (filters) {
-    const buttons = filters.querySelectorAll("button");
-    const groups = document.querySelectorAll<HTMLElement>("[data-category]");
-    for (const button of buttons) {
-      button.addEventListener("click", () => {
-        for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
-        for (const group of groups) {
-          const key = button.dataset.filter;
-          group.hidden = key !== "all" && key !== group.dataset.category;
-        }
-      });
-    }
-    filters.hidden = false;
-  }
-</script>
 <style>
   #projects {
     padding-top: clamp(2.4rem, 4vw, 5rem);
   }
-  .toolbar,
-  .filters,
-  .flag,
-  h4 a,
-  .source,
-  .more,
-  .chrome {
+  .heading,
+  .foot,
+  a {
     display: flex;
     align-items: center;
   }
-  .toolbar {
+  .heading,
+  .foot {
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 1.55rem;
-    margin-bottom: clamp(2rem, 3vw, 3.8rem);
-  }
-  .filters {
-    flex-wrap: wrap;
-    gap: 0.3rem;
-  }
-  button {
+    gap: 0.3rem 1rem;
+    color: var(--blue);
     font-size: var(--small);
-    font-weight: 500;
-    color: var(--ink-2);
-    padding: 0.55rem 1rem;
-    border: 1px solid transparent;
-    border-radius: 2rem;
   }
-  button:hover {
+  .heading {
+    margin-bottom: clamp(1.7rem, 2.8vw, 3.2rem);
+  }
+  .section__head {
     color: var(--ink);
   }
-  button[aria-pressed="true"] {
-    border-color: #346acc;
-    color: #99c3ff;
-    background: #102550;
+  .heading a,
+  .foot a {
+    min-height: 36px;
+    gap: 0.45rem;
+    font-weight: 600;
   }
-  .feature,
+  .heading a:hover,
+  .foot a:hover {
+    color: var(--ink);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.6rem, 4vw, 5rem) clamp(1.8rem, 3vw, 3.8rem);
+  }
   .project {
     position: relative;
+    display: flex;
+    flex-direction: column;
     color: var(--secondary);
   }
-  h4 {
-    color: var(--ink);
-    font-size: clamp(1.25rem, 1.58vw, 1.95rem);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.24;
-  }
-  h4 a {
-    gap: 0.7rem;
-    width: fit-content;
-  }
-  h4 :global(svg) {
-    flex-shrink: 0;
-    color: var(--blue);
-    width: 0.9em;
-    height: 0.9em;
-  }
-  h4 a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-  .stack {
-    margin-top: 0.8rem;
-  }
-  .feature {
+  .visual {
     display: grid;
-    grid-template-columns: 45% 51%;
-    gap: 4%;
-    align-items: center;
-    background:
-      radial-gradient(ellipse at 92% 70%, #1b4ca9, transparent 58%),
-      linear-gradient(110deg, #101827 35%, #102454);
-    border: 1px solid #253a5e;
-    border-radius: 1.3rem;
-    padding: clamp(2rem, 4vw, 5rem);
+    place-items: center;
+    position: relative;
+    aspect-ratio: 2 / 1;
     overflow: hidden;
-    margin-bottom: 2.5rem;
-  }
-  .flag {
-    font-size: var(--small);
-    font-weight: 500;
-    gap: 0.6rem;
-    color: #a6caff;
-  }
-  .flag span {
-    width: 7px;
-    height: 7px;
-    background: var(--blue);
-  }
-  .feature h4 {
-    font-size: clamp(2rem, 3.15vw, 4rem);
-    margin-block: 0.85rem 1rem;
-  }
-  .feature .stack {
-    margin-top: 1.55rem;
-    color: #acbfde;
-  }
-  .browser {
-    border: 1px solid #809adc77;
-    border-radius: 0.8rem;
-    background: #142442;
-    box-shadow: 0 24px 60px #03133099;
-    overflow: hidden;
-    transform: perspective(65rem) rotateY(-9deg) rotateZ(-3deg);
-  }
-  .chrome {
-    height: clamp(1.35rem, 2.1vw, 2.4rem);
-    gap: 0.36rem;
-    padding-left: 1rem;
-  }
-  .chrome span {
-    margin-inline: auto;
-    padding-right: 2.6rem;
-    font-size: clamp(0.65rem, 0.82vw, 0.9rem);
-  }
-  .chrome i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #7891be;
+    border-radius: 1rem;
+    background: var(--surface);
   }
   img {
     width: 100%;
   }
-  .index:not(.games) .project {
-    display: grid;
-    grid-template-columns: 36% minmax(0, 1fr);
-    gap: 5%;
-    padding-block: clamp(1.7rem, 2.6vw, 3.6rem);
-    border-top: 1px solid var(--rule);
+  .featured .visual:not(.video) {
+    background: radial-gradient(ellipse at 75% 110%, #265dc2, transparent 70%),
+      linear-gradient(125deg, #142643, #112e66);
+    border: 1px solid #28436a;
   }
-  .source {
-    color: var(--ink-2);
-    font-size: var(--small);
-    gap: 0.5rem;
-    margin-top: 0.7rem;
+  .featured .visual:not(.video) img {
+    width: 87%;
+    border-radius: 0.55rem;
+    box-shadow: 0 1.3rem 2rem #03133066;
   }
-  .games {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 3.5vw, 4.5rem);
-    padding-top: 3rem;
-    border-top: 1px solid var(--rule);
-  }
-  .games img {
-    aspect-ratio: 16/9;
+  .video img,
+  .other img {
+    position: absolute;
+    height: 100%;
     object-fit: cover;
-    border-radius: 0.85rem;
-    margin-bottom: 1.5rem;
   }
-  .games h4 {
-    margin-bottom: 0.65rem;
+  .play {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: clamp(3rem, 4vw, 4.8rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 3px 20px #0006;
   }
-  .more {
-    margin-top: 3rem;
-    width: fit-content;
-    gap: 0.7rem;
-    color: var(--blue);
-    font-weight: 600;
+  .play::before {
+    content: "";
+    width: 32%;
+    height: 36%;
+    margin-left: 6%;
+    background: white;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
-  .project h4 a:focus-visible,
-  .feature h4 a:focus-visible {
-    outline-offset: 3px;
-  }
-  .more:hover {
+  h3 {
     color: var(--ink);
+    font-size: clamp(1.55rem, 2.2vw, 2.7rem);
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    margin: clamp(1.2rem, 1.7vw, 1.9rem) 0 0.72rem;
   }
-  @media (max-width: 57rem) {
-    .feature {
+  h3 a {
+    width: fit-content;
+    gap: 0.4em;
+  }
+  h3 :global(svg) {
+    flex: none;
+    color: var(--blue);
+    width: 0.8em;
+    height: 0.8em;
+  }
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .project > p,
+  .foot {
+    position: relative;
+  }
+  .foot {
+    margin-top: auto;
+    padding-top: 0.8rem;
+  }
+  .other {
+    margin-top: var(--section);
+    padding-top: clamp(2.5rem, 4vw, 5rem);
+    border-top: 1px solid var(--rule);
+  }
+  .other ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .other .visual {
+    aspect-ratio: 16 / 9;
+  }
+  .other h3 {
+    font-size: clamp(1.3rem, 1.68vw, 2rem);
+  }
+  @media (max-width: 62rem) {
+    .other ul {
       grid-template-columns: 1fr;
-      gap: 2.5rem;
+      row-gap: 2rem;
     }
-    .browser {
-      transform: none;
+    .other .project {
+      display: grid;
+      grid-template-columns: 34% minmax(0, 1fr);
+      column-gap: 1.5rem;
     }
-    .games {
-      gap: 2rem;
+    .other .visual {
+      align-self: center;
+      grid-row: span 3;
+    }
+    .other h3 {
+      margin-top: 0;
     }
   }
-  @media (max-width: 43rem) {
-    .filters {
-      gap: 0.18rem;
-    }
-    button {
-      padding: 0.48rem 0.6rem;
-    }
-    .index:not(.games) .project,
-    .games {
+  @media (max-width: 46rem) {
+    ul {
       grid-template-columns: 1fr;
-      gap: 0.9rem;
     }
-    .games {
-      gap: 2.8rem;
+    .heading {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-bottom: 1.2rem;
     }
-    .feature {
-      padding: 1.5rem;
-      gap: 1.6rem;
-      background: linear-gradient(160deg, #101827 50%, #163b84);
+    .other .visual {
+      align-self: stretch;
     }
-    .feature .stack {
-      margin-top: 1rem;
+    .other .project {
+      display: flex;
+    }
+    .other h3 {
+      margin-top: 1.1rem;
     }
   }
   @media print {
-    .filters,
-    .browser,
-    img {
+    .visual,
+    .heading a {
       display: none;
     }
-    .collection[hidden] {
-      display: block !important;
-    }
-    .feature {
-      background: white;
+    ul,
+    .other ul,
+    .other .project {
       display: block;
-      padding: 0;
-      border: none;
+    }
+    .project {
+      margin-bottom: 1.5rem;
     }
   }
 </style>

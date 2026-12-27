@@ -32,7 +32,7 @@ Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha const
 
 ## Capabilities and Constraints
 
-- Contenido: identidad y resumen (`basics`), tres etapas de experiencia en VITALY, doce proyectos en cuatro grupos (`group`: publicación y generación, agentes conversacionales, herramientas, juegos; uno destacado: One dAIly Blog), siete canales (`writing.channels`, con GitHub; en Sobre mí se agrupan en blog, vídeos y perfiles), dos certificaciones.
+- Contenido: identidad y resumen (`basics`), tres etapas de experiencia en VITALY, siete proyectos en orden editorial (cuatro destacados y otros tres), siete canales (`writing.channels`, con GitHub; en Sobre mí se agrupan en blog, vídeos y perfiles), dos certificaciones.
 - i18n ES/EN con `hreflang` y canonical; el visitante cambia de idioma con un enlace visible (sin redirección automática por idioma).
 - SEO: `Person` en JSON-LD, Open Graph y Twitter cards, sitemap con alternates.
 - CSP estricta en `public/_headers`: fuentes, imágenes y scripts solo desde el propio origen.
@@ -52,11 +52,11 @@ Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha const
 
 ## Evidence on Hand
 
-- Textos reales en ES/EN: resumen, titular, experiencia con logros, doce proyectos con stack y enlaces, canales con handle y descripción, certificaciones (`public/cv.*.json`).
+- Textos reales en ES/EN: resumen, titular, experiencia con logros, siete proyectos con stack y enlaces, canales con handle y descripción, certificaciones (`public/cv.*.json`).
 - One dAIly Blog en producción (`https://blog.sergiomarquez.dev`), con artículos e ilustraciones propias.
 - Juegos publicados en itch.io (One Bad Wire, Pingufly); repos públicos en GitHub (acestream-docker-home, búsqueda vectorial multimodal, agente personal con Google ADK, transcriptor de vídeo).
 - CV en PDF (`public/Profile.pdf`), no enlazado desde la página actual.
-- Capturas de la portada del blog y de las partidas de One Bad Wire y Pingufly en `public/projects/`, tomadas de sus páginas públicas.
+- Las vistas previas en `public/projects/` muestran la portada del blog, el formulario de búsqueda, tres fotogramas del episodio de Google Lens, el reproductor de AceStream, la interfaz de ADK y las partidas de One Bad Wire y Pingufly. Los enlaces a código público permiten consultar las demos que requieren instalación local.
 - **No existen** y no deben inventarse: fotografía de Sergio en el repo, testimonios, clientes, métricas publicables, logos de empresas, premios.
 
 ## Product Principles
