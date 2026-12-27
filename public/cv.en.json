@@ -2,7 +2,7 @@
   "basics": {
     "name": "Sergio Márquez",
     "location": "Badajoz, Spain",
-    "tagline": "Backend and AI engineer based in Badajoz, Spain",
+    "tagline": "Backend & AI engineer",
     "email": "contacto@sergiomarquez.dev",
     "urls": {
       "site": "https://sergiomarquez.dev",
@@ -15,7 +15,7 @@
       "blog": "https://blog.sergiomarquez.dev"
     },
     "summary": "At VITALY I build and run assistants that use retrieval-augmented generation (RAG) on Google Cloud. When I add new documents, I generate test cases from their content to evaluate the assistants’ answers. I’ve worked with coding agents every day since 2024.",
-    "headline": "I build and run voice assistants and systems that review documents."
+    "headline": "I build voice assistants and systems that extract and verify data from documents."
   },
   "experience": [
     {

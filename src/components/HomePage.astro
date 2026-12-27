@@ -15,6 +15,6 @@ const locale = getLocale(Astro.currentLocale);
 ---
 
 <Intro cv={cv} locale={locale} />
-<About basics={cv.basics} locale={locale} />
 <Projects projects={cv.projects} githubUrl={cv.basics.urls.github} locale={locale} />
+<About cv={cv} locale={locale} />
 <Experience experience={cv.experience} certifications={cv.certifications} locale={locale} />

@@ -1,37 +1,160 @@
 ---
 import { getCv } from "../data/cv";
 import { getLocale, homePath, t } from "../i18n/index";
+import Icon from "./Icon.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import SergioMark from "./SergioMark.astro";
 
 const locale = getLocale(Astro.currentLocale);
 const { basics } = getCv(locale);
+const home = homePath(locale);
 ---
 
-<header class="site-header container">
-  <a href={homePath(locale)} class="site-header__home" aria-label={`${basics.name}, ${t(locale, "nav.home")}`}>
-    <SergioMark />
-  </a>
-  <LanguageSwitcher />
+<header class="site-header" id="top">
+  <div class="container bar">
+    <a href={home} class="brand" aria-label={`${basics.name}, ${t(locale, "nav.home")}`}><SergioMark /></a>
+    <nav id="navigation" aria-label={t(locale, "nav.menu")}>
+      <a href={home + "#projects"}>{t(locale, "section.projects")}</a>
+      <a href={home + "#about"}>{t(locale, "section.about")}</a>
+      <a href={home + "#experience"}>{t(locale, "section.experience")}</a>
+      <a href={basics.urls.blog}>{t(locale, "intro.group.blog")} <Icon name="arrow" size={15} /></a>
+    </nav>
+    <div class="actions">
+      <LanguageSwitcher />
+      <a class="contact" href="#contact"><Icon name="mail" size={18} />{t(locale, "footer.title")}</a>
+      <button
+        type="button"
+        aria-label={t(locale, "nav.menu")}
+        aria-expanded="false"
+        aria-controls="navigation"
+        hidden
+      >
+        <Icon name="menu" /><Icon name="close" />
+      </button>
+    </div>
+  </div>
 </header>
-
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".site-header button");
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (toggle && header) {
+    toggle.hidden = false;
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      header.classList.toggle("open", open);
+    };
+    toggle.addEventListener("click", () => {
+      const open = !header.classList.contains("open");
+      setOpen(open);
+      if (open) header.querySelector<HTMLElement>("nav a")?.focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Element && !toggle.contains(e.target)) setOpen(false);
+    });
+    header.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && header.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    header.addEventListener("focusout", (e) => {
+      if (e.relatedTarget instanceof Node && !header.contains(e.relatedTarget)) setOpen(false);
+    });
+  }
+</script>
 <style>
   .site-header {
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar,
+  nav,
+  nav a,
+  .actions,
+  .contact {
     display: flex;
     align-items: center;
+  }
+  .bar {
+    min-height: clamp(5rem, 6.4vw, 6.75rem);
     justify-content: space-between;
-    gap: var(--s-2);
-    height: var(--s-8);
   }
-
-  .site-header__home {
-    display: block;
-    color: var(--ink);
+  .brand {
+    margin-right: clamp(2rem, 5vw, 7rem);
   }
-
-  /* 72:40 monogram at 2rem high */
-  .site-header__home :global(svg) {
-    width: 3.6rem;
-    height: var(--s-4);
+  nav {
+    gap: clamp(1.6rem, 3vw, 3.8rem);
+    color: var(--secondary);
+    font-weight: 500;
+  }
+  nav a {
+    min-height: 44px;
+    gap: 0.3em;
+  }
+  .actions {
+    margin-left: auto;
+    gap: clamp(1rem, 2.4vw, 2.8rem);
+  }
+  .contact {
+    gap: 0.6rem;
+    padding: 0.65rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 0.6rem;
+    font-weight: 600;
+  }
+  .contact:hover {
+    border-color: var(--blue);
+  }
+  button {
+    display: none;
+  }
+  @media (max-width: 54rem) {
+    .bar {
+      flex-wrap: wrap;
+      min-height: 4.5rem;
+    }
+    .brand {
+      margin-right: 0;
+    }
+    .brand :global(svg) {
+      width: 3.3rem;
+    }
+    .contact {
+      padding: 0.55rem 0.8rem;
+      font-size: 0.9rem;
+    }
+    .actions {
+      gap: 0.95rem;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 0.2rem 1rem;
+      font-size: 0.9rem;
+    }
+    button {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 44px;
+    }
+    button[aria-expanded="false"] :global(svg:last-child),
+    button[aria-expanded="true"] :global(svg:first-child),
+    .site-header:has(button:not([hidden])):not(.open) nav {
+      display: none;
+    }
+    .open nav {
+      flex-direction: column;
+      align-items: stretch;
+      padding-block: 0.25rem 1rem;
+    }
+  }
+  @media (max-width: 24rem) {
+    .contact :global(svg) {
+      display: none;
+    }
   }
 </style>

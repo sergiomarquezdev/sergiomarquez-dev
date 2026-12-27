@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Sergio Márquez">
-  <rect width="80" height="80" fill="#fafaf9"/>
-  <g transform="translate(15.20 28.25) scale(0.689)">
-    <rect x="25" y="13" width="16" height="16" fill="#f97316"/>
-    <path d="M353 -16Q262 -16 196 15Q130 46 93 102Q56 158 51 234L204 241Q209 199 228 170Q247 140 278 125Q310 110 355 110Q393 110 420 119Q446 128 460 147Q474 165 474 192Q474 217 462 236Q451 254 417 270Q383 285 316 300Q225 321 170 347Q115 373 90 412Q64 452 64 512Q64 576 96 624Q128 672 188 699Q247 726 330 726Q419 726 479 695Q540 664 575 610Q609 556 617 486L465 478Q461 515 444 543Q427 570 398 585Q369 600 328 600Q277 600 247 577Q218 554 218 517Q218 491 231 473Q244 456 276 443Q308 430 366 418Q464 398 522 368Q579 337 604 295Q628 253 628 199Q628 133 594 84Q561 36 499 10Q438 -16 353 -16Z" transform="translate(0 29) scale(.034 -.034)" fill="#1c1917"/>
-    <path d="M74 0V710H277L458 193L638 710H841V0H689V460L522 2H392L226 460V0Z" transform="translate(42 29) scale(.034 -.034)" fill="#1c1917"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 96 96">
+<rect width="96" height="96" fill="#070b14"/>
+<g transform="translate(48 48) scale(1) translate(-36 -16)" color="#f4f7ff">
+  <path fill="currentColor" d="M25 4H10a8 8 0 0 0 0 16h6a1.5 1.5 0 0 1 0 3H2v6h14a7.5 7.5 0 0 0 0-15h-6a2 2 0 0 1 0-4h13ZM42 29V4h7l7 12 7-12h7v25h-6V14l-8 13-8-13v15Z"/>
+  <path fill="#438bff" d="M34 2h6L30 30h-6Z"/>
+</g>
 </svg>

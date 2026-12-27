@@ -34,7 +34,7 @@ const description = locales.map((locale) => t(locale, "notFound.description")).j
 
 <style>
   .not-found {
-    padding-top: var(--s-6);
+    padding-block: var(--section);
   }
 
   .not-found__block {
@@ -68,13 +68,13 @@ const description = locales.map((locale) => t(locale, "notFound.description")).j
   }
 
   .not-found__message {
-    font-family: var(--font-serif);
-    font-size: var(--step-lede);
+    font-size: 1.65rem;
     line-height: var(--lh-lede);
   }
 
   .not-found__cta {
     margin-top: var(--s-1);
+    color: var(--blue);
     font-weight: 600;
   }
 </style>

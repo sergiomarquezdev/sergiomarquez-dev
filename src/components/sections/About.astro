@@ -1,29 +1,78 @@
 ---
-import type { CvData } from "../../data/cv";
+import { type CvData, getChannelGroups } from "../../data/cv";
 import { type Locale, t } from "../../i18n/index";
+import Icon from "../Icon.astro";
 
 interface Props {
-	basics: CvData["basics"];
+	cv: CvData;
 	locale: Locale;
 }
-
-const { basics, locale } = Astro.props;
+const { cv, locale } = Astro.props;
+const groups = getChannelGroups(cv);
 ---
 
-<section class="section" aria-labelledby="about-title">
+<section class="section" id="about" aria-labelledby="about-title">
   <div class="container grid-12">
-    <h2 id="about-title" class="section__head">{t(locale, "section.about")}</h2>
-    <div class="section__body">
-      <p class="about__summary">{basics.summary}</p>
+    <h2 class="section__head" id="about-title">{t(locale, "section.about")}</h2>
+    <div>
+      <p class="summary">{cv.basics.summary}</p>
+      <ul role="list">
+        {
+          groups.map((group) => (
+            <li>
+              <span class="meta">{t(locale, `intro.group.${group.key}` as const)}</span>
+              <div>
+                {group.channels.map((channel) => (
+                  <a href={channel.href} translate="no">
+                    {group.key === "blog" ? channel.handle : channel.label} <Icon name="arrow" size={16} />
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
-
 <style>
-  .about__summary {
-    max-width: 34em;
-    font-family: var(--font-serif);
-    font-size: var(--step-lede);
-    line-height: var(--lh-lede);
+  #about {
+    background: var(--surface);
+  }
+  .summary {
+    font-size: clamp(1.3rem, 1.86vw, 2.2rem);
+    letter-spacing: -0.025em;
+    max-width: 55ch;
+    line-height: 1.45;
+  }
+  ul {
+    margin-top: 2.75rem;
+  }
+  li {
+    border-top: 1px solid var(--edge);
+    padding-block: 1rem;
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    align-items: baseline;
+  }
+  li div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.7rem;
+  }
+  a {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-weight: 500;
+  }
+  a :global(svg) {
+    color: var(--blue);
+  }
+  @media (max-width: 32rem) {
+    li {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
   }
 </style>

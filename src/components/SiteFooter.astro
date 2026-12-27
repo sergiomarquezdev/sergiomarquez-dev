@@ -1,92 +1,77 @@
 ---
-import { getChannels, getCv } from "../data/cv";
+import { getCv } from "../data/cv";
 import { getLocale, t } from "../i18n/index";
 import EmailLink from "./EmailLink.astro";
+import Icon from "./Icon.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 
 const locale = getLocale(Astro.currentLocale);
-const cv = getCv(locale);
-const { basics } = cv;
-const channels = getChannels(cv);
+const { basics } = getCv(locale);
 const year = new Date().getUTCFullYear();
 ---
 
-<footer class="site-footer" aria-labelledby="footer-title">
-  <div class="container grid-12">
-    <h2 id="footer-title" class="section__head">{t(locale, "footer.title")}</h2>
-    <div class="section__body">
-      <p class="site-footer__line">{t(locale, "footer.line")}</p>
-      <p class="site-footer__email"><EmailLink email={basics.email} /></p>
-      <ul class="site-footer__channels" role="list" aria-label={t(locale, "footer.channelsLabel")}>
-        {channels.map((channel) => (
-          <li><a href={channel.href} translate="no">{channel.label}</a></li>
-        ))}
-      </ul>
-      <div class="site-footer__colophon">
-        <LanguageSwitcher />
-        <p>&copy; {year} {basics.name}</p>
-      </div>
+<footer class="section" id="contact" aria-labelledby="footer-title">
+  <div class="container">
+    <h2 class="section__head" id="footer-title">{t(locale, "footer.title")}</h2>
+    <div class="email"><EmailLink email={basics.email} /><Icon name="arrow" size={60} /></div>
+    <div class="credits">
+      <p>&copy; {year} {basics.name}</p>
+      <LanguageSwitcher />
+      <a href="#top" aria-label={t(locale, "nav.top")}><Icon name="up" /></a>
     </div>
   </div>
 </footer>
-
 <style>
-  /* The reverse of the card: one flood panel that re-inks every state */
-  .site-footer {
-    --ink: var(--flood-ink);
-    --ink-2: var(--flood-ink-2);
-    --accent: var(--flood-accent);
-    --accent-strong: var(--flood-accent);
-
-    margin-top: var(--section);
-    padding-block: var(--section);
-    background: var(--flood);
-    color: var(--ink);
+  footer {
+    padding-bottom: 1.5rem;
+    background: linear-gradient(115deg, #112a57, transparent 73%), var(--surface);
   }
-
-  .site-footer ::selection {
-    background: var(--flood-ink);
-    color: var(--flood);
-  }
-
-  .site-footer__line {
-    max-width: var(--measure);
-    color: var(--ink-2);
-  }
-
-  .site-footer__email {
-    margin-top: var(--s-2);
-    /* The closing action stays the largest thing in the panel, even at 390px:
-       above the --step-2 heading, wrapping after "@" before it overflows */
-    font-size: clamp(var(--step-1), 8vw, var(--step-3));
-    font-weight: 600;
-    line-height: var(--lh-tight);
-    overflow-wrap: anywhere;
-  }
-
-  .site-footer__email :global(a) {
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
-  }
-
-  .site-footer__channels {
+  .email {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-3);
-    margin-top: var(--s-6);
+    align-items: center;
+    gap: 1rem;
+    margin-block: 2.1rem var(--section);
+    font-size: clamp(1.7rem, 5.25vw, 6.3rem);
     font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.055em;
   }
-
-  .site-footer__colophon {
+  .email :global(svg) {
+    color: var(--blue);
+    width: 1.1em;
+    height: 1.1em;
+  }
+  .credits {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--s-1) var(--s-3);
-    margin-top: var(--s-6);
-    padding-top: var(--s-3);
-    border-top: 1px solid var(--ink-2);
-    font-size: var(--step--1);
-    color: var(--ink-2);
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--edge);
+    color: var(--secondary);
+    font-size: var(--small);
+  }
+  .credits p {
+    margin-right: auto;
+  }
+  .credits a {
+    padding: 0.65rem;
+    border: 1px solid var(--edge);
+    border-radius: 50%;
+  }
+  @media (max-width: 34rem) {
+    .email :global(svg) {
+      display: none;
+    }
+    .credits {
+      gap: 0.7rem;
+    }
+  }
+  @media print {
+    footer {
+      background: white;
+    }
+    .email {
+      font-size: 1.5rem;
+    }
   }
 </style>

@@ -31,7 +31,7 @@ src/components/HomePage.astro
   Composes the sections, each with its slice of CvData as props
         |
         v
-sections/Intro / sections/About / sections/Projects / sections/Experience
+sections/Intro / sections/Projects / sections/About / sections/Experience
   (SiteHeader and SiteFooter read getCv(locale) themselves from Layout)
 ```
 
@@ -45,26 +45,25 @@ Layout.astro                    -- <html lang>, skip link, header, <main id="mai
 │                                  JSON-LD (ProfilePage with url, inLanguage, image; Person as mainEntity)
 │                                  (`noindex` prop: robots noindex, no canonical/hreflang/JSON-LD)
 ├── SiteHeader.astro
-│   ├── SergioMark.astro        -- "S■M" monogram, letters in currentColor, square in --mark
+│   ├── SergioMark.astro        -- S/M monogram with a blue slash
 │   └── LanguageSwitcher.astro  -- plain link to the other locale (lang + hreflang)
 ├── <main id="main">
 │   └── <slot />
 │       └── HomePage.astro
-│           ├── sections/Intro.astro       -- front of the card: h1 name, tagline, statement, contact block
-│           │                                 (EmailLink)
-│           ├── sections/About.astro       -- summary in serif
-│           ├── sections/Projects.astro    -- projects by group, featured leading its group + GitHub link
+│           ├── sections/Intro.astro       -- identity, project shortcut and social profiles
+│           │   └── Signal.astro           -- WebP poster and interactive canvas
+│           ├── sections/Projects.astro    -- filterable project groups with a featured entry
+│           ├── sections/About.astro       -- summary and channel groups
 │           └── sections/Experience.astro  -- roles grouped by company (current open, earlier in <details>)
 │                                             + certifications
-└── SiteFooter.astro            -- back of the card (outside <main>): teal flood, email (EmailLink),
-                                   channels, LanguageSwitcher, copyright
+└── SiteFooter.astro            -- EmailLink, LanguageSwitcher, copyright and back to top
 ```
 
-`sections/` holds the home-page content sections; the top level of `components/` holds the shared pieces (`BaseHead`, `SiteHeader`, `SiteFooter`, `LanguageSwitcher`, `SergioMark`, `EmailLink`, `HomePage`). There are no client scripts: the only `<script>` in the output is the JSON-LD block.
+Astro renders the navigation and all projects into the HTML. Small scripts in `SiteHeader` and `Projects` enable the menu and filter buttons, respectively. `Signal` uses `src/signal.ts` for pointer interaction. Shared inline SVG icons live in `Icon.astro`.
 
 ### Heading outline
 
-`h1` = name (404: "404", plus a visually hidden message in both languages). `h2` = About, Projects, Experience, and the footer "Contact". Projects use `h3` for each group head and `h4` for every project name; Experience uses `h3` for the company and for "Certifications", `h4` for each role.
+`h1` = name (404: "404", plus a visually hidden message in both languages). `h2` = Projects, About, Experience, and the footer "Contact". Projects use `h3` for each group head and `h4` for every project name; Experience uses `h3` for the company and for "Certifications", `h4` for each role.
 
 ## i18n Strategy
 
@@ -95,31 +94,21 @@ There is no locale detection script. Every visitor (and every crawler) gets the 
 
 ## Design System
 
-### Tokens (single source of truth)
+### Tokens and motion
 
-Defined in `src/styles/global.css` under `:root`, redefined for dark under `@media (prefers-color-scheme: dark)` in the same block. No other file sets colors or reads the color scheme (except the two `theme-color` metas in `BaseHead.astro`).
-
-- Inks: `--paper`, `--ink`, `--ink-2`, `--teal` (identity), `--accent` / `--accent-strong` (state only: hover, focus, active, email underline), `--mark` (monogram square only, never text or focus), `--rule`
-- Flood (footer, same in both schemes): `--flood`, `--flood-ink`, `--flood-ink-2`, `--flood-accent`. `SiteFooter` re-points `--ink`, `--ink-2` and `--accent` at the flood tokens, so every state inside it re-inks without extra rules.
-- Type: `--font-sans` (Space Grotesk), `--font-serif` (Instrument Serif), fluid steps `--step--1` … `--step-4`, line heights, tracking, `--measure: 62ch`
-- Space: 8px module (`--s-1` … `--s-8`), `--section`, `--gutter`, `--container: 72rem`
-- Shape and motion: `--radius: 0`, `--step-motion: 90ms steps(2, jump-none)`
+Shared colors, spacing, focus states and type sizes live in `src/styles/global.css`. See [DESIGN.md](../DESIGN.md) for visual guidelines. The decorative signal displays a local poster by default. Pointer movement adjusts the control points of 122 cubic paths. Animation frames stop when the curves settle. Touch input and reduced motion leave the poster in place.
 
 ### Project screenshots
 
 An optional `project.image` in each CV supplies a local WebP path, intrinsic width and height, and localized alt text. The blog preview links to its homepage and each game preview shares the title link. Both languages use the same files in `public/projects/`. Screenshots load lazily and are hidden in print.
 
-### Fonts
+### Fonts and layout
 
-Two files in `public/fonts/` (Space Grotesk variable, Instrument Serif 400; latin subset, Fontsource 5.3.0, version in the file name because `/fonts/*` is served immutable), declared with `@font-face` in `global.css` and preloaded in `BaseHead.astro`. Metric-matched `Fallback` faces (measured for the blog) keep the line box stable during the swap.
-
-### Layout
-
-`.container` centers the page at `--container` with `--gutter` side padding. From `56rem`, `.grid-12` is a 12-column grid; sections hang their heading in columns 1-3 (`position: sticky`) and put content in 4-12. Rules and item rows (project index, roles, certifications, footer) run to the right edge of column 12; only running text is held to `--measure`. The intro (front of the card) is as tall as its content: the name on top, then the statement on the left and the grouped contact block on the right, both on the bottom edge, closed by a 1px `--rule` line. Below `56rem` everything stacks in one column.
+BaseHead preloads the versioned Latin Space Grotesk variable WOFF2 in `public/fonts/`. A metric-adjusted fallback keeps the line box stable during the swap. The centered container is capped at 110rem. At 54rem and below the navigation can collapse and the biography and experience stack. At 46rem and below the signal follows the text.
 
 ### CSS Reset
 
-`src/styles/reset.css` is a preflight-style modern reset (box-sizing, zeroed margins, list/media/form normalization, `[hidden]` enforcement) imported at the top of `global.css`. There is no CSS framework: the markup uses BEM-ish class names with scoped styles, and every value comes from the custom-property tokens.
+`src/styles/reset.css` is a preflight-style modern reset (box-sizing, zeroed margins, list/media/form normalization, `[hidden]` enforcement) imported at the top of `global.css`. Components use scoped styles without a CSS framework.
 
 ### Scoped Styles
 
@@ -127,7 +116,7 @@ Each `.astro` component uses `<style>` blocks for component-specific styles. Glo
 
 ### Brand assets
 
-`favicon.svg`, `favicon.ico`, `icon-192.{svg,png}`, `icon-512.png`, `apple-touch-icon.png` and `og-image.{svg,png}` use the paper, ink, teal and mark tokens. The OG image text is converted to outlines (librsvg cannot load web fonts) and rasterized with `sharp`; the generator script is not kept in the repo (see CHANGELOG).
+The favicon, install icons, Apple touch icon and social preview share the S/M mark. The social preview ships as a 1200 × 630 PNG. Render the SVG in a browser with access to the local font and signal image before capturing it. To refresh `public/signal.webp`, call `draw(ctx, 0, 0)` on a 1440 × 1140 canvas, fill black behind the result using `destination-over` and export WebP at quality 0.92. Screen blending removes the black background.
 
 ## Testing Strategy
 
@@ -176,7 +165,7 @@ When a test needs to narrow an optional value, define a local `assertDefined<T>(
 ### Production (Cloudflare Pages)
 
 - Builds `main` when the CI deploy hook fires (automatic git deploys are disabled), with Node from `.nvmrc` and pnpm from `packageManager` (the v3 build image detects both; no `NODE_VERSION`/`PNPM_VERSION` variables are set). Non-production branches get public preview deployments (`noindex`). `pnpm-lock.yaml` is the only lockfile
-- `public/_headers` sets the security headers and immutable cache-control for `/fonts/*` (the build emits no `/_astro/` assets: CSS is inlined and there is no client JS)
+- `public/_headers` sets the security headers and immutable cache-control for `/fonts/*`
 - `"prepare": "husky || true"` prevents CI failure from missing git hooks
 
 ### Pre-commit Hooks

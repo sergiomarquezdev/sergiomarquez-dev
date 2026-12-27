@@ -1,12 +1,10 @@
 # Sergio Marquez - Personal Portfolio
 
-> **Bilingual (ES/EN) portfolio for a backend & AI engineer who builds his own projects: personal stationery in two inks, light first, built with Astro 7 and scoped vanilla CSS**
+> **Sergio Márquez · Backend & AI engineering · ES / EN**
 
-[![Lighthouse Performance](https://img.shields.io/badge/Lighthouse-99%2B-brightgreen)](https://pagespeed.web.dev/)
-[![Lighthouse SEO](https://img.shields.io/badge/SEO-100%2F100-brightgreen)](https://pagespeed.web.dev/)
 [![CI](https://github.com/sergiomarquezdev/sergiomarquez-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/sergiomarquezdev/sergiomarquez-dev/actions/workflows/ci.yml)
 
-Source code for my **personal portfolio**, for a **backend & AI engineer**: LLM systems in production on Google Cloud (agents, RAG, data) plus his own projects built with AI agents. The page reads like his printed stationery: the front of a business card, a letter sheet with the work, and the back of the card in a teal flood. Built with Astro 7 (SSG) and scoped vanilla CSS over design tokens, fully driven by `public/cv.{es,en}.json`. It ships no JavaScript of its own.
+My portfolio brings together voice assistants, document processing, publishing tools and games. Astro 7 generates both languages from `public/cv.{es,en}.json`.
 
 Live Site: [sergiomarquez.dev](https://sergiomarquez.dev)
 
@@ -14,16 +12,9 @@ Live Site: [sergiomarquez.dev](https://sergiomarquez.dev)
 
 ## Design system
 
-Light first, in the visual family of [One dAIly Blog](https://blog.sergiomarquez.dev) without copying it. Warm uncoated paper (`#fafaf9`), warm black ink, a **teal identity ink** (`#0d4b4d`) for the name, project and role names, and **coral only for state**: the monogram square, the email underline and hover/focus/active. Square corners, no shadows, no cards, no icons. A dark scheme follows `prefers-color-scheme` (no toggle); the teal footer flood is the same in both.
+A blue wave traces the S in Sergio beside the introduction. The curve responds to pointer movement and rests when the pointer leaves. A local WebP keeps the artwork visible on touchscreens, with reduced motion and without JavaScript. The S/M monogram also appears on the icons and social preview.
 
-| Role | Family | Use |
-|---|---|---|
-| Sans | **Space Grotesk** (variable 300-700) | Name (700), headings and item names (600), all running text (400) |
-| Serif | **Instrument Serif** (400, roman) | Only the headline statement, the About summary and the featured project headline |
-
-Both fonts are self-hosted latin subsets in `public/fonts/` (version in the file name, served immutable) with metric-matched local fallbacks. There is no monospace.
-
-All tokens (inks, type steps, 8px spacing module, motion) are CSS custom properties in [`src/styles/global.css`](./src/styles/global.css); it is the only file with color values or `prefers-color-scheme` (plus the two `theme-color` metas in `BaseHead.astro`).
+See [DESIGN.md](./DESIGN.md) for typography, colors and responsive layout, and [global.css](./src/styles/global.css) for shared tokens.
 
 ---
 
@@ -31,15 +22,15 @@ All tokens (inks, type steps, 8px spacing module, motion) are CSS custom propert
 
 - **Bilingual (i18n)**: ES at `/`, EN at `/en/`, language switcher as a plain link with `lang`/`hreflang`, and hreflang alternates. No automatic redirect by browser language.
 - **Data-driven content**: every section renders from `public/cv.{es,en}.json`; interface strings live in `src/i18n/index.ts`. Key parity between locales is enforced by tests.
-- **Front of the card** (first screen): name at display size, tagline, serif statement, and the contact block with the email as the main action plus the seven channels grouped in three rows: the blog (domain and description), videos (YouTube, TikTok, Instagram) and profiles (LinkedIn, X, GitHub). Links work from the first viewport.
-- **About, Projects, Experience**: headings hang in a margin column and stay pinned (`position: sticky`) while their section scrolls. Projects are grouped (publishing and generation, conversational agents, tools, games) with the featured one leading its group. The blog and both games link through locally hosted screenshots. The current role shows its four strongest highlights and folds the rest; earlier roles fold theirs into a native `<details>`. Certifications close the Experience section.
-- **Back of the card** (footer, outside `<main>`): full-bleed teal flood with the email, the channel names and the language switch.
-- **Links overprint**: on hover and focus a link turns coral and its underline goes from 1px to 2px in a two-frame step (`steps(2)`, 90 ms). No other motion; `prefers-reduced-motion` removes it.
+- **Navigation** gives direct access to projects, biography, experience, the blog and contact. The mobile menu falls back to visible links without scripts.
+- **Projects** lead with One dAIly Blog. Four category filters narrow the list. The blog and both games include local screenshots.
+- **About and experience** group seven channels by purpose and use native disclosures for role details. Certifications follow the roles.
+- **Contact** offers a direct email link, language switch and return to the top.
 - **Bilingual 404**: one static `404.html` (Cloudflare serves it for any path) with the message in Spanish and English, `noindex`, no canonical, hreflang or JSON-LD.
-- **Accessibility**: skip link, landmarks, no heading skips, 2px coral focus ring, links at least 24px tall, content fully visible without JavaScript.
+- **Accessibility**: skip link, landmarks, no heading skips, 3px blue focus ring, links at least 24px tall, content fully visible without JavaScript.
 - **SEO**: canonical, hreflang (es, en, x-default), JSON-LD `ProfilePage` with `Person` as `mainEntity` (with `homeLocation` from `basics.location`), OG/Twitter cards, sitemap (redirects are never listed), PWA manifest and `apple-touch-icon`.
 - **Vanity redirects**: `/linkedin`, `/github`, `/x`, `/twitter`, `/youtube`, `/yt`, `/blog`, `/tiktok`, `/instagram` → external profiles, declared in `astro.config.mjs` (`redirects`) from `basics.urls` in `cv.es.json`. The build also writes `dist/_redirects` from the same map, so Cloudflare Pages answers each one with a single HTTP 302; the meta refresh pages with `noindex` stay as the fallback and serve `astro dev`.
-- **Performance**: inlined CSS, two preloaded font files, no client JavaScript, no build-time network calls, immutable caching for fonts (`public/_headers`).
+- **Performance**: inlined CSS, one preloaded variable font, progressive enhancement, no build-time network calls, immutable caching for fonts (`public/_headers`).
 
 ---
 
@@ -50,7 +41,7 @@ All tokens (inks, type steps, 8px spacing module, motion) are CSS custom propert
 - **Scoped vanilla CSS** -- design tokens in `global.css` + a preflight-style reset (`reset.css`); no CSS framework
 - **[TypeScript](https://www.typescriptlang.org/)** -- Type-safe JavaScript
 - **[Vitest](https://vitest.dev/) ^5.0.3** -- Unit testing framework
-- **Fonts** -- [Space Grotesk](https://fontsource.org/fonts/space-grotesk) variable and [Instrument Serif](https://fontsource.org/fonts/instrument-serif) 400, latin subsets from Fontsource 5.3.0, self-hosted in `public/fonts/`
+- **Fonts** use a self-hosted Latin subset of [Space Grotesk](https://fontsource.org/fonts/space-grotesk) variable from Fontsource 5.3.0.
 - **[Biome](https://biomejs.dev/)** -- Fast linting and formatting
 - **[pnpm](https://pnpm.io/)** -- Package manager (local dev and Cloudflare Pages)
 - **[Cloudflare Pages](https://pages.cloudflare.com/)** -- Hosting & CDN (builds with pnpm)
@@ -75,12 +66,13 @@ sergiomarquez-dev/
 │   ├── cv.es.json               # Portfolio data (Spanish)
 │   ├── cv.en.json               # Portfolio data (English)
 │   ├── projects/                # WebP screenshots of the blog and games
-│   ├── fonts/                   # Space Grotesk + Instrument Serif (latin woff2, versioned names)
+│   ├── fonts/                   # Space Grotesk (Latin variable WOFF2)
 │   ├── favicon.ico / favicon.svg
 │   ├── apple-touch-icon.png     # 180x180 iOS icon
 │   ├── icon-192.{png,svg} / icon-512.png  # PWA icons
 │   ├── manifest.webmanifest     # PWA manifest
 │   ├── og-image.png / og-image.svg
+│   ├── signal.webp              # Resting S illustration
 │   ├── Profile.pdf              # Resume PDF (not linked from the page)
 │   └── robots.txt
 ├── src/
@@ -88,11 +80,13 @@ sergiomarquez-dev/
 │   │   ├── BaseHead.astro       # Meta tags, preloads, manifest, hreflang, JSON-LD (noindex mode for 404)
 │   │   ├── EmailLink.astro      # mailto link with a break opportunity after "@"
 │   │   ├── HomePage.astro       # Section composition
+│   │   ├── Icon.astro           # Inline SVG icons
 │   │   ├── LanguageSwitcher.astro # Plain link to the other locale
-│   │   ├── SergioMark.astro     # Path-based "S■M" monogram
-│   │   ├── SiteHeader.astro     # Monogram + language switch
-│   │   ├── SiteFooter.astro     # Back of the card: teal flood with email and channels
-│   │   └── sections/            # Intro (front of the card), About, Projects, Experience
+│   │   ├── SergioMark.astro     # Path-based "S/M" monogram
+│   │   ├── Signal.astro         # Poster and pointer response
+│   │   ├── SiteHeader.astro     # Monogram, navigation and language switch
+│   │   ├── SiteFooter.astro     # Email, language switch and back to top
+│   │   └── sections/            # Intro, Projects, About, Experience
 │   ├── data/
 │   │   ├── cv.ts                # Typed loader + locale cache for cv JSON, pure view helpers
 │   │   └── __tests__/           # Unit tests (cv data and helpers)
@@ -105,6 +99,7 @@ sergiomarquez-dev/
 │   │   ├── index.astro          # Home page (ES, default locale)
 │   │   ├── en/index.astro       # Home page (EN)
 │   │   └── 404.astro            # Static bilingual 404 (noindex)
+│   ├── signal.ts                # Draws the S on canvas
 │   └── styles/
 │       ├── global.css           # Tokens, @font-face, base type, links, focus, section grid, print
 │       └── reset.css            # Preflight-style CSS reset (no framework)
@@ -196,7 +191,6 @@ pnpm run validate       # type-check + lint + test + build
 
 ## Performance & SEO
 
-- **Lighthouse / PageSpeed**: last measured before the 2026-10 redesign (99 mobile / 100 desktop performance); re-measure after deploy
 - **Sitemap**: Generated automatically via `@astrojs/sitemap` with i18n support; redirects are never listed
 - **Hreflang**: `<link rel="alternate">` tags for ES, EN, and x-default
 - **Structured data**: JSON-LD `ProfilePage` (with `Person` as `mainEntity`) via `BaseHead.astro`

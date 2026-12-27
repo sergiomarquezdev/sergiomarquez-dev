@@ -2,7 +2,7 @@
   "basics": {
     "name": "Sergio Márquez",
     "location": "Badajoz, España",
-    "tagline": "Ingeniero de backend e inteligencia artificial en Badajoz",
+    "tagline": "Ingeniero de backend e IA",
     "email": "contacto@sergiomarquez.dev",
     "urls": {
       "site": "https://sergiomarquez.dev",
@@ -15,7 +15,7 @@
       "blog": "https://blog.sergiomarquez.dev"
     },
     "summary": "En VITALY diseño y mantengo asistentes con RAG en Google Cloud. Cuando incorporo documentos nuevos, genero casos de prueba a partir del contenido para evaluar las respuestas de los asistentes. Desde 2024 programo a diario con agentes.",
-    "headline": "Diseño y opero asistentes de voz y sistemas que revisan documentos."
+    "headline": "Construyo asistentes de voz y sistemas que extraen y validan datos de documentos."
   },
   "experience": [
     {

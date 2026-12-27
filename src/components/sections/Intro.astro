@@ -1,183 +1,146 @@
 ---
-import { type CvData, getChannelGroups } from "../../data/cv";
+import type { CvData } from "../../data/cv";
 import { type Locale, t } from "../../i18n/index";
-import EmailLink from "../EmailLink.astro";
+import Icon from "../Icon.astro";
+import Signal from "../Signal.astro";
 
 interface Props {
 	cv: CvData;
 	locale: Locale;
 }
-
 const { cv, locale } = Astro.props;
 const { basics } = cv;
-const channelGroups = getChannelGroups(cv);
 ---
 
-<section class="intro container grid-12" aria-labelledby="intro-name">
-  <h1 id="intro-name" class="intro__name display" translate="no">{basics.name}</h1>
-  <p class="intro__tagline">{basics.tagline}</p>
-  {basics.headline && <p class="intro__statement">{basics.headline}</p>}
-
-  <ul class="contact" role="list" aria-label={t(locale, "intro.contactLabel")}>
-    <li class="contact__row contact__row--email">
-      <span class="contact__label">{t(locale, "intro.emailLabel")}</span>
-      <EmailLink email={basics.email} />
-    </li>
-    {
-      channelGroups.map((group) => (
-        <li class="contact__row">
-          <span class="contact__label">{t(locale, `intro.group.${group.key}` as const)}</span>
-          <div class="contact__value">
-            <ul class="contact__links" role="list">
-              {group.channels.map((channel) => (
-                <li>
-                  {/* A lone channel shows its address; grouped ones are named by network */}
-                  <a class="contact__link" href={channel.href} translate="no">
-                    {group.channels.length === 1 ? channel.handle : channel.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            {group.description && <p class="contact__description">{group.description}</p>}
-          </div>
-        </li>
-      ))
-    }
-  </ul>
+<section class="hero container" aria-labelledby="intro-name">
+  <div class="identity">
+    <p class="location"><Icon name="pin" size={17} />{basics.location}</p>
+    <h1 id="intro-name" translate="no">{basics.name}</h1>
+    <p class="role">{basics.tagline}</p>
+    <p class="statement">{basics.headline}</p>
+    <div class="links">
+      <a class="primary" href="#projects">{t(locale, "intro.projects")}<Icon name="down" size={19} /></a>
+      <div class="social">
+        <a href={basics.urls.github} aria-label="GitHub" title="GitHub"><Icon name="github" size={24} /></a>
+        <a href={basics.urls.linkedin} aria-label="LinkedIn" title="LinkedIn"
+          ><Icon name="linkedin" size={24} /></a
+        >
+        <a href={basics.urls.x} aria-label="X" title="X"><Icon name="x" size={21} /></a>
+      </div>
+    </div>
+  </div>
+  <Signal />
 </section>
 
 <style>
-  .intro {
-    padding-top: var(--s-6);
+  .hero {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    align-items: center;
+    padding-block: clamp(4rem, 5.2vw, 7.5rem) clamp(4.5rem, 5.6vw, 7.5rem);
   }
-
-  .intro__tagline {
-    margin-top: var(--s-2);
+  .location,
+  .links,
+  .social,
+  .social a {
+    display: flex;
+    align-items: center;
+  }
+  .location {
     color: var(--ink-2);
+    gap: 0.48rem;
+    font-size: var(--small);
+    font-weight: 500;
   }
-
-  .intro__statement {
-    margin-top: var(--s-6);
-    max-width: 18em;
-    font-family: var(--font-serif);
-    font-size: var(--step-statement);
-    line-height: var(--lh-tight);
+  .location :global(svg) {
+    color: var(--blue);
+  }
+  h1 {
+    width: min-content;
+    padding-right: 0.195em;
+    position: relative;
+    font-weight: 650;
+    font-size: min(8.65vw, 10.7rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    margin: clamp(1.3rem, 1.8vw, 2.4rem) 0;
+  }
+  h1::after {
+    content: "";
+    position: absolute;
+    bottom: 0.14em;
+    right: 0;
+    width: 0.14em;
+    height: 0.14em;
+    background: #438bff;
+  }
+  .role {
+    color: var(--blue);
+    font-size: clamp(1.35rem, 2.23vw, 2.9rem);
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    line-height: 1.22;
     text-wrap: balance;
   }
-
-  .contact {
-    display: grid;
-    gap: var(--s-2);
-    margin-top: var(--s-6);
+  .statement {
+    max-width: min(38ch, 93%);
+    color: var(--secondary);
+    font-size: clamp(1.05rem, 1.38vw, 1.6rem);
+    margin-top: 1rem;
+    line-height: 1.55;
+    text-wrap: pretty;
   }
-
-  .contact__row {
-    display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    align-items: baseline;
+  .links {
+    gap: clamp(1rem, 2vw, 2.25rem);
+    margin-top: clamp(1.7rem, 2.7vw, 3rem);
   }
-
-  .contact__row--email {
-    padding-bottom: var(--s-1);
+  .social {
+    gap: clamp(0.3rem, 0.9vw, 1.2rem);
+    color: var(--secondary);
   }
-
-  /* Narrow screens: the email takes the full row under its label */
-  @media (max-width: 35.99rem) {
-    .contact__row--email {
-      grid-template-columns: minmax(0, 1fr);
+  .social a {
+    justify-content: center;
+    width: 40px;
+    height: 44px;
+  }
+  .social::before {
+    content: "";
+    height: 26px;
+    width: 1px;
+    background: var(--edge);
+    margin-right: 1vw;
+  }
+  @media (max-width: 54rem) {
+    .social {
+      gap: 0;
+    }
+    .social::before {
+      display: none;
     }
   }
-
-  .contact__label {
-    font-size: var(--step--1);
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-
-  .contact__row--email :global(a) {
-    display: inline-block;
-    font-size: clamp(var(--step-0), 6vw, var(--step-1));
-    font-weight: 600;
-    line-height: var(--lh-lede);
-    color: var(--teal);
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-    overflow-wrap: anywhere;
-  }
-
-  .contact__row--email :global(a:focus-visible) {
-    color: var(--accent);
-  }
-
-  @media (hover: hover) {
-    .contact__row--email :global(a:hover) {
-      color: var(--accent);
+  @media (max-width: 22rem) {
+    .social a {
+      width: 35px;
     }
   }
-
-  .contact__row--email :global(a:active) {
-    color: var(--accent-strong);
-  }
-
-  .contact__links {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--s-3);
-  }
-
-  .contact__link {
-    display: inline-block;
-    overflow-wrap: anywhere;
-  }
-
-  .contact__description {
-    font-size: var(--step--1);
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-
-  @media (min-width: 56rem) {
-    /* The card is as tall as its content: forcing it to the viewport left a
-       band of empty paper once the contact block became four rows */
-    .intro {
-      grid-template-rows: auto auto auto auto;
-      padding-top: var(--s-4);
+  @media (max-width: 46rem) {
+    .hero {
+      grid-template-columns: 100%;
+      padding-block: 2.7rem 3.2rem;
     }
-
-    /* The card edge: a 1px rule closes the front across the twelve columns */
-    .intro::after {
-      content: "";
-      grid-column: 1 / 13;
-      grid-row: 4;
-      margin-top: var(--s-6);
-      border-top: 1px solid var(--rule);
+    h1 {
+      font-size: clamp(3.75rem, 17.4vw, 6.75rem);
+      margin-block: 1.2rem;
     }
-
-    .intro__name,
-    .intro__tagline,
-    .intro__statement {
-      grid-column: 1 / 13;
+    .role {
+      font-size: clamp(1.35rem, 6.2vw, 2rem);
     }
-
-    .intro__tagline {
-      grid-column: 1 / 9;
+    .links {
+      gap: 0.7rem;
     }
-
-    .contact__row--email :global(a) {
-      font-size: clamp(var(--step-0), 2.25vw, var(--step-1));
-    }
-
-    /* Statement and contact share the card's bottom edge, on the rule */
-    .intro__statement {
-      grid-column: 1 / 7;
-      grid-row: 3;
-      align-self: end;
-    }
-
-    .contact {
-      grid-column: 7 / 13;
-      grid-row: 3;
-      align-self: end;
+    .statement {
+      max-width: 38ch;
+      margin-top: 0.7rem;
     }
   }
 </style>

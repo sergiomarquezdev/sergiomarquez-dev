@@ -12,17 +12,6 @@
 		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-	font-family: "Instrument Serif";
-	src: url("/fonts/instrument-serif-latin-400-normal-v5.3.0.woff2") format("woff2");
-	font-style: normal;
-	font-weight: 400;
-	font-display: swap;
-	unicode-range:
-		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
-		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* Metric-matched fallbacks (measured for the blog, which shares these faces):
    they keep the line box stable while the web fonts swap in. */
 @font-face {
@@ -47,285 +36,200 @@
 	line-gap-override: 0%;
 }
 
-@font-face {
-	font-family: "Instrument Serif Fallback";
-	src: local("Georgia");
-	font-style: normal;
-	font-weight: 400;
-	size-adjust: 76.5%;
-	ascent-override: 129.41%;
-	descent-override: 40.52%;
-	line-gap-override: 0%;
-}
-
-/* Tokens: the only place where colors and color schemes are defined */
+/* A single dark surface keeps the signal and its poster on the same ink. */
 :root {
-	color-scheme: light dark;
-
-	/* Paper and inks (light) */
-	--paper: #fafaf9;
-	--ink: #1c1917;
-	--ink-2: #57534e;
-	--teal: #0d4b4d;
-	--accent: #c2410c;
-	--accent-strong: #9a3412;
-	--mark: #f97316;
-	--rule: #d6d3d1;
-
-	/* Flood: the reverse of the card, same in both schemes */
-	--flood: #0d4b4d;
-	--flood-ink: #fafaf9;
-	--flood-ink-2: #b9d3d0;
-	--flood-accent: #fdba74;
-
-	/* Type */
-	--font-sans: "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
-	--font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
-	--step--1: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-	--step-0: clamp(1.0625rem, 1.01rem + 0.22vw, 1.1875rem);
-	--step-1: clamp(1.25rem, 1.13rem + 0.5vw, 1.5rem);
-	--step-lede: clamp(1.375rem, 1.16rem + 0.9vw, 1.875rem);
-	--step-2: clamp(1.625rem, 1.34rem + 1.2vw, 2.25rem);
-	--step-3: clamp(2rem, 1.5rem + 2.1vw, 3.25rem);
-	--step-statement: clamp(2rem, 1rem + 3.6vw, 4.5rem);
-	--step-4: clamp(3.25rem, 1rem + 9vw, 9rem);
-	--lh-body: 1.6;
-	--lh-lede: 1.3;
-	--lh-tight: 1.1;
-	--lh-display: 0.95;
-	--track-display: -0.015em;
-	--measure: 62ch;
-
-	/* Space: 8px module, whole units only */
+	color-scheme: dark;
+	--paper: #070b14;
+	--surface: #101827;
+	--rule: #202c40;
+	--edge: #33425b;
+	--ink: #f4f7ff;
+	--secondary: #c2ccdd;
+	--ink-2: #95a5bf;
+	--blue: #62a3ff;
+	--primary: #2466eb;
+	--step-0: clamp(1rem, 0.86rem + 0.24vw, 1.22rem);
+	--small: clamp(0.875rem, 0.8rem + 0.17vw, 1.05rem);
+	--step--1: var(--small);
 	--s-1: 0.5rem;
 	--s-2: 1rem;
 	--s-3: 1.5rem;
 	--s-4: 2rem;
 	--s-6: 3rem;
-	--s-8: 4rem;
-	--section: clamp(4rem, 2.5rem + 6vw, 8rem);
-	--gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
-	--container: 72rem;
-
-	/* Shape and motion */
-	--radius: 0;
-	--step-motion: 90ms steps(2, jump-none);
+	--lh-lede: 1.3;
+	--measure: 68ch;
+	--gutter: clamp(1.25rem, 6.6vw, 10rem);
+	--section: clamp(4rem, 7vw, 8rem);
 }
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--paper: #0c0a09;
-		--ink: #f5f5f4;
-		--ink-2: #a8a29e;
-		--teal: #70abab;
-		--accent: #fb923c;
-		--accent-strong: #fdba74;
-		--mark: #f97316;
-		--rule: #44403c;
-	}
-}
-
-/* Base */
 html {
-	scrollbar-color: var(--ink-2) var(--paper);
-	accent-color: var(--teal);
-	scroll-padding-top: var(--s-4);
+	scroll-behavior: smooth;
+	scroll-padding-top: 1.5rem;
 }
-
 body {
+	font:
+		400 var(--step-0) / 1.6 "Space Grotesk",
+		"Space Grotesk Fallback",
+		system-ui,
+		sans-serif;
 	background: var(--paper);
 	color: var(--ink);
-	font: 400 var(--step-0) / var(--lh-body) var(--font-sans);
 	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	text-rendering: optimizeLegibility;
 }
-
+main {
+	overflow: clip;
+}
 ::selection {
-	background: var(--teal);
-	color: var(--paper);
+	color: white;
+	background: var(--primary);
 }
-
-h1,
-h2,
-h3,
-h4 {
-	text-wrap: balance;
-}
-
-p,
-li {
-	text-wrap: pretty;
-}
-
-/* Links: a 1px underline that overprints to 2px coral in two frames */
-a {
-	color: inherit;
-	text-decoration-line: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
-	text-decoration-color: currentColor;
-	transition:
-		color var(--step-motion),
-		text-decoration-color var(--step-motion);
-}
-
-a:focus-visible {
-	color: var(--accent);
-	text-decoration-thickness: 2px;
-}
-
-/* Hover only where a pointer hovers: on touch it would stick after a tap */
-@media (hover: hover) {
-	a:hover {
-		color: var(--accent);
-		text-decoration-thickness: 2px;
-	}
-
-	summary:hover {
-		color: var(--accent);
-	}
-}
-
-a:active {
-	color: var(--accent-strong);
-}
-
-/* Focus: the most visible thing on the page while it exists */
-:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 3px;
-	border-radius: var(--radius);
-}
-
+button,
 summary {
 	cursor: pointer;
-	transition: color var(--step-motion);
 }
-
-summary:focus-visible {
-	color: var(--accent);
+a,
+button,
+summary {
+	transition:
+		color 0.18s,
+		background-color 0.18s,
+		border-color 0.18s;
 }
-
-summary:active {
-	color: var(--accent-strong);
+a:hover,
+button:hover,
+summary:hover {
+	color: var(--blue);
 }
-
-time,
-.tabular {
-	font-variant-numeric: tabular-nums;
+:focus-visible {
+	outline: 3px solid var(--blue);
+	outline-offset: 5px;
 }
-
-/* Display line: the name on the front of the card and the 404 code */
+.container {
+	width: min(calc(100% - var(--gutter) * 2), 110rem);
+	margin-inline: auto;
+}
+.primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	padding: 0.9rem 1.4rem;
+	border-radius: 0.6rem;
+	color: white;
+	background: var(--primary);
+	font-weight: 600;
+	line-height: 1.4;
+}
+.primary:hover {
+	color: white;
+	background: #1556d6;
+}
+.section {
+	border-top: 1px solid var(--rule);
+	padding-block: var(--section);
+}
+.section__head {
+	font-size: clamp(2rem, 3.55vw, 4.6rem);
+	font-weight: 600;
+	letter-spacing: -0.05em;
+	line-height: 1.08;
+}
+.section__head::before {
+	content: "";
+	display: inline-block;
+	width: 0.23em;
+	height: 0.66em;
+	border-inline: 0.08em solid var(--primary);
+	transform: skew(-20deg);
+	margin: 0 0.45em 0 0.12em;
+}
+.grid-12 {
+	display: grid;
+	grid-template-columns: 30% minmax(0, 1fr);
+	gap: 5%;
+}
+.meta {
+	color: var(--ink-2);
+	font-size: var(--small);
+}
 .display {
-	font-size: var(--step-4);
-	font-weight: 700;
-	line-height: var(--lh-display);
-	letter-spacing: var(--track-display);
-	color: var(--teal);
+	font-size: clamp(5rem, 15vw, 12rem);
+	color: var(--blue);
+	line-height: 1;
 }
-
-/* Read by assistive technology, not drawn */
 .visually-hidden {
 	position: absolute;
 	width: 1px;
 	height: 1px;
-	margin: -1px;
-	padding: 0;
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
-	border: 0;
 }
-
-.container {
-	width: 100%;
-	max-width: var(--container);
-	margin-inline: auto;
-	padding-inline: var(--gutter);
+@media (max-width: 66rem) {
+	:root {
+		--gutter: 4vw;
+	}
 }
-
-/* Shared section grid: head hung in the margin column, content on the right */
-.section {
-	margin-top: var(--section);
-}
-
-.section__head {
-	margin-bottom: var(--s-3);
-	font-size: var(--step-2);
-	font-weight: 600;
-	line-height: var(--lh-tight);
-}
-
-.meta {
-	font-size: var(--step--1);
-	color: var(--ink-2);
-}
-
-@media (min-width: 56rem) {
+@media (max-width: 54rem) {
 	.grid-12 {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: var(--s-3);
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
 	}
-
-	.section__head {
-		grid-column: 1 / 4;
-		align-self: start;
-		position: sticky;
-		top: var(--s-4);
-		margin-bottom: 0;
-	}
-
-	.section__body {
-		grid-column: 4 / 13;
+	.primary {
+		gap: 0.7rem;
+		padding: 0.86rem 1.05rem;
 	}
 }
-
-/* Print: the page becomes a plain two-ink sheet. The footer flood keeps its
-   layout but prints on paper, every fold opens, sticky heads sit in flow. */
+@media (max-width: 46rem) {
+	:root {
+		--gutter: 5.3vw;
+	}
+}
+@media (max-width: 22rem) {
+	.primary {
+		padding-inline: 0.7rem;
+		gap: 0.3rem;
+		font-size: 0.93rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	a,
+	button,
+	summary {
+		transition: none;
+	}
+}
 @media print {
 	:root {
-		--paper: #fff;
-		--ink: #000;
-		--ink-2: #44403c;
-		--teal: #0d4b4d;
-		--flood: #fff;
-		--flood-ink: #000;
-		--flood-ink-2: #44403c;
-		--flood-accent: #000;
+		color-scheme: light;
+		--paper: white;
+		--surface: white;
+		--ink: black;
+		--secondary: #111827;
+		--ink-2: #334155;
+		--blue: #1449a8;
+		--rule: #cbd5e1;
+		--gutter: 0rem;
+		--section: 2rem;
 	}
-
+	body {
+		font-size: 11pt;
+	}
+	.site-header,
 	.skip-link,
-	.lang-switch {
-		/* biome-ignore lint/complexity/noImportantStyles: must beat the components' scoped display */
-		display: none !important;
+	.lang-switch,
+	.primary {
+		display: none;
 	}
-
-	.section__head {
-		position: static;
-	}
-
 	.role,
-	.index__row,
-	.featured {
+	.project,
+	.feature {
 		break-inside: avoid;
 	}
-
-	/* Folded highlights print too (Chromium; elsewhere the fold stays closed) */
 	details::details-content {
 		content-visibility: visible;
 		display: contents;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		/* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every component rule */
-		transition: none !important;
-		/* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every component rule */
-		animation: none !important;
 	}
 }

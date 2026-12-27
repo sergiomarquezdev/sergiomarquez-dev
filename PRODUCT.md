@@ -32,7 +32,7 @@ Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha const
 
 ## Capabilities and Constraints
 
-- Contenido: identidad y resumen (`basics`), tres etapas de experiencia en VITALY, doce proyectos en cuatro grupos (`group`: publicación y generación, agentes conversacionales, herramientas, juegos; uno destacado: One dAIly Blog), siete canales (`writing.channels`, con GitHub; en el anverso se agrupan en blog, vídeos y perfiles), dos certificaciones.
+- Contenido: identidad y resumen (`basics`), tres etapas de experiencia en VITALY, doce proyectos en cuatro grupos (`group`: publicación y generación, agentes conversacionales, herramientas, juegos; uno destacado: One dAIly Blog), siete canales (`writing.channels`, con GitHub; en Sobre mí se agrupan en blog, vídeos y perfiles), dos certificaciones.
 - i18n ES/EN con `hreflang` y canonical; el visitante cambia de idioma con un enlace visible (sin redirección automática por idioma).
 - SEO: `Person` en JSON-LD, Open Graph y Twitter cards, sitemap con alternates.
 - CSP estricta en `public/_headers`: fuentes, imágenes y scripts solo desde el propio origen.
@@ -47,8 +47,8 @@ Sergio no solo trabaja con IA: sus propios canales son sistemas que él ha const
 - Empresa visible: VITALY. Ningún nombre interno de producto, cliente o codename. Esem no se menciona.
 - Ubicación pública: Badajoz.
 - Desde 2024 programa a diario con agentes (Claude Code y Codex).
-- **Familia visual con One dAIly Blog** (decisión del propietario, 2026-10-07): modo claro, coherente con el blog sin copiarlo; puede compartir fuentes y paleta base. La estética terminal/dev oscura anterior queda descartada.
-- Marca existente: monograma "S■M" (SVG en `src/components/SergioMark.astro`, favicon, iconos). Su color de acento actual (lima) pertenece al mundo descartado.
+- El rediseño del 27 de diciembre de 2026 da al portfolio una identidad tecnológica propia, sin retrato. Una S trazada con ondas azules sobre fondo oscuro alude al trabajo de Sergio con asistentes de voz.
+- El monograma S/M identifica la página, el favicon, los iconos y la imagen para compartir.
 
 ## Evidence on Hand
 

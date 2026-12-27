@@ -1,0 +1,122 @@
+<div class="signal" aria-hidden="true">
+  <img src="/signal.webp" alt="" width="1440" height="1140" fetchpriority="high" />
+  <canvas width="1440" height="1140" hidden></canvas>
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<script>
+  import { draw } from "../signal";
+  const canvas = document.querySelector(".signal canvas");
+  const area = canvas?.parentElement;
+  const ctx = canvas instanceof HTMLCanvasElement && canvas.getContext("2d");
+  if (area && ctx) {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    let targetX = 0;
+    let targetY = 0;
+
+    function update() {
+      if (!ctx) return;
+      frame = 0;
+      x += (targetX - x) * 0.15;
+      y += (targetY - y) * 0.15;
+      const settled = Math.hypot(targetX - x, targetY - y) < 0.4;
+      if (motion.matches || (settled && !targetX && !targetY)) {
+        ctx.canvas.hidden = true;
+        x = y = 0;
+        return;
+      }
+      draw(ctx, x, y);
+      ctx.canvas.hidden = false;
+      if (!settled) frame = requestAnimationFrame(update);
+    }
+
+    function move(nextX: number, nextY: number) {
+      targetX = nextX;
+      targetY = nextY;
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    area.addEventListener("pointermove", (e) => {
+      if (motion.matches || e.pointerType === "touch") return;
+      const box = area.getBoundingClientRect();
+      move(
+        ((e.clientX - box.left) / box.width - 0.5) * 134,
+        ((e.clientY - box.top) / box.height - 0.5) * 112,
+      );
+    });
+    area.addEventListener("pointerleave", () => move(0, 0));
+    motion.addEventListener("change", () => move(0, 0));
+  }
+</script>
+
+<style>
+  .signal {
+    position: relative;
+    mix-blend-mode: screen;
+    align-self: center;
+    width: 111%;
+    margin-left: -5%;
+    margin-block: -3%;
+  }
+  .signal::before,
+  .signal::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -12%;
+  }
+  .signal::before {
+    background: radial-gradient(ellipse, #06288245, #07165b26 46%, transparent 70%);
+  }
+  .signal::after {
+    background-image: radial-gradient(#6499ed77 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse, black, transparent 70%);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+  }
+  .signal:has(canvas:not([hidden])) img {
+    visibility: hidden;
+  }
+  img,
+  canvas {
+    width: 100%;
+    mix-blend-mode: screen;
+  }
+  span {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background:
+      linear-gradient(#7090bc 0 0) center / 100% 1px no-repeat,
+      linear-gradient(#7090bc 0 0) center / 1px 100% no-repeat;
+  }
+  span:nth-of-type(odd) {
+    left: 9%;
+  }
+  span:nth-of-type(even) {
+    right: 9%;
+  }
+  span:nth-of-type(-n + 2) {
+    top: 10%;
+  }
+  span:nth-of-type(n + 3) {
+    bottom: 10%;
+  }
+  @media (max-width: 46rem) {
+    .signal {
+      width: min(109%, 30rem);
+      margin: 1.75rem 0 -1rem;
+      justify-self: center;
+    }
+  }
+  @media print {
+    .signal {
+      display: none;
+    }
+  }
+</style>
