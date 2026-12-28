@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- 2026-12-28 weekly dependency update: astro 7.5.3, @biomejs/biome 2.6.12, lint-staged 17.7.1 and pnpm 12.31.0. TypeScript stays on 6 because `@astrojs/check` 0.9.12 only accepts `^5 || ^6`.
+
 - Curated the bilingual portfolio into four featured projects (One dAIly Blog, multimodal search, short videos and AceStream) and three more (the ADK agent, One Bad Wire and Pingufly). Replaced category filters with linked local previews and direct links to the editorial process, sample searches, video and installation guide.
 
 - Draw the initial signal on canvas to avoid transferring the 298 KB poster on scripted visits. Keep the WebP for browsers with scripting disabled.

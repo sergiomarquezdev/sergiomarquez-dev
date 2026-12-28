@@ -123,7 +123,7 @@ sergiomarquez-dev/
 ### Prerequisites
 
 - **Node.js 26** (`.nvmrc` pins 26.15.1)
-- **[pnpm](https://pnpm.io/) 12** (`packageManager` pins 12.30.1; the project lockfile is `pnpm-lock.yaml`)
+- **[pnpm](https://pnpm.io/) 12** (`packageManager` pins 12.31.0; the project lockfile is `pnpm-lock.yaml`)
 
 ### Installation
 
